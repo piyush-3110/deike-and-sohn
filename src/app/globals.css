@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Architectural Craftsmanship Palette */
+  --color-charcoal: #252823;
+  --color-charcoal-deep: #1b1d19;
+  --color-oak: #b18a5b;
+  --color-oak-dark: #8e6b41;
+  --color-ivory: #f3f0e9;
+  --color-ivory-warm: #eae4d8;
+  --color-sage: #8b9186;
+  --color-sage-light: #d8dcd4;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+
+  /* Marquee Animation */
+  --animate-marquee: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 2.5rem)));
+  }
+}
+
+html {
+  background-color: #f3f0e9;
+  color: #252823;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f3f0e9;
+  color: #252823;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-x: clip;
+  caret-color: #b18a5b;
+}
+
+/* Browser surfaces themed from palette */
+::selection {
+  background-color: #b18a5b;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eae4d8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b9186;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #252823;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #b18a5b;
+  outline-offset: 3px;
+}
+
+/* Editorial typography defaults */
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grain overlay for large dark surfaces */
+.surface-architectural {
+  background-color: #252823;
+  background-image: radial-gradient(
+    rgba(177, 138, 91, 0.08) 1px,
+    transparent 0
+  );
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

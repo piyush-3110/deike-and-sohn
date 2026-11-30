@@ -1,36 +1,27 @@
-# PRODUCT.md — Bloch Bodenbeläge & Parkett
+# PRODUCT.md — Klevis Shehu Fliesenfachbetrieb
 
-## Business Identity (Verified)
-- **Company:** Bloch Bodenbeläge & Parkett
-- **Owner:** Frank Bloch
-- **Location:** Arster Heerstr. 42, 28279 Bremen, Germany
-- **Phone:** +49 (0)4 21 / 87 18 95 03 (`+49 421 87189503`)
-- **Email:** office@frank-bloch.de
-- **USt-IdNr. (§ 27a UStG):** DE249609606
-- **Wirtschafts-IdNr. (§ 139c AO):** DE249609606
-- **Experience:** Über 35 Jahre Erfahrung als Bodenleger (over 35 years of flooring craftsmanship experience)
-- **Clients:** Private residences and commercial spaces in Bremen and surrounding areas ("Bremen und umzu")
+> Note: The original Bloch Bodenbeläge & Parkett business configuration is preserved intact in `src/sites/bloch-boden/business.ts` and `public/images/projects/`.
+
+## Business Identity (Verified via Google Business Profile)
+- **Company:** Klevis Shehu Fliesenfachbetrieb
+- **Owner:** Klevis Shehu
+- **Category:** Fliesen-, Platten- und Mosaikleger (Tile Contractor)
+- **Address:** Swinemünder Str. 6a, 28717 Bremen-Burglesum (Burgdamm), Germany
+- **Phone (GBP Primary):** +49 176 64850008
+- **Landline (Public Directories):** +49 (0)4 21 / 84 79 56 32 (requires owner confirmation)
+- **Google Profile:** https://share.google/RMfGBDD1XjBU8djjq
+- **Google Rating:** 5.0 / 5.0 across 25 reviews (ludocid=13541788170365514938)
+- **Opening Hours:** Monday – Friday 08:00 – 17:00, Sat & Sun Closed (requires owner confirmation)
 
 ## Confirmed Services
-1. Parkett (Parquet)
-2. Dielenböden (Solid & Engineered Plank Flooring)
-3. Laminat (Laminate)
-4. Teppichböden (Carpet Flooring)
-5. Linoleum (Linoleum Flooring)
-6. PVC-Beläge (PVC / Resilient Vinyl Flooring)
-7. Gummibeläge (Rubber Flooring)
-8. Estricharbeiten (Screed & Subfloor Preparation)
-9. Sonnenschutzanlagen (Sun Protection Systems)
-
-## Verified Project References
-- Flughafen Bremen (3 original project photographs)
-- Badezimmer (1 original project photograph)
-- Arztpraxis & Wohnraum-Referenzen (3 original project photographs from bloch-boden.de)
+1. Fliesenarbeiten (Wall & Floor Tiling)
+2. Badsanierung & Feuchträume (Bathroom Tiling & Wet Rooms)
+3. Natursteinarbeiten (Natural Stone Works)
+4. Bodenarbeiten (Floor Tile & Surface Works)
+5. Estricharbeiten (Screed & Subfloor Preparation)
+6. Fugenarbeiten (Precision Grouting & Sealing)
+7. Fußbodenheizung & Fliesen (Underfloor Heating & Tile)
 
 ## Bilingual Architecture
-- **Default language:** German (`de`), toggle positioned towards **DE** on initial load.
-- **Secondary language:** English (`en`), instant toggle across all navigation, sections, services, gallery, 8-step quote form, and legal notices.
-
-## Business Accuracy Constraints
-- Zero invented awards, certifications, reviews, employee counts, prices, opening hours, or unverified brands.
-- Unconfirmed details (e.g., exact opening hours, showroom visit terms) are clearly marked for owner confirmation.
+- Default language: German (`de-DE`), toggle on **DE** by default.
+- Secondary language: English (`en`), full bilingual coverage.

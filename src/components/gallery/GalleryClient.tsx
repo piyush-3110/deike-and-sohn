@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { GALLERY_ITEMS, type GalleryItem } from "@/lib/business";
+import { BUSINESS, GALLERY_ITEMS, type GalleryItem } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n/context";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { cn } from "@/lib/utils";
@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 type CategoryFilter = "all" | GalleryItem["category"];
 
 const FILTERS: { id: CategoryFilter; label: { de: string; en: string } }[] = [
-  { id: "all", label: { de: "Alle Referenzen", en: "All Projects" } },
-  { id: "commercial", label: { de: "Objekt & Gewerbe", en: "Commercial" } },
-  { id: "residential", label: { de: "Privat & Wohnen", en: "Residential" } },
-  { id: "wetroom", label: { de: "Bad & Feuchtraum", en: "Bathroom" } },
+  { id: "all", label: { de: "Alle Bereiche", en: "All Spaces" } },
+  { id: "bathroom", label: { de: "Bad & Feuchtraum", en: "Bathroom" } },
+  { id: "stone", label: { de: "Naturstein & Detail", en: "Natural Stone" } },
+  { id: "living", label: { de: "Wohnen & Boden", en: "Living & Floor" } },
 ];
 
 export function GalleryClient() {
@@ -46,7 +46,6 @@ export function GalleryClient() {
 
   return (
     <div className="bg-ivory">
-      {/* Header */}
       <section className="pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-charcoal/12">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -54,25 +53,33 @@ export function GalleryClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Eine Auswahl unserer Arbeiten",
-                    en: "A Selection of Our Work",
+                    de: "Materialwelten & Projektgalerie",
+                    en: "Material Studies & Project Gallery",
                   })}
                 </h1>
               </BlurFade>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 space-y-3">
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Originalaufnahmen realisierter Projekte von Bloch Bodenbeläge & Parkett — darunter Referenzarbeiten am Flughafen Bremen, in Arztpraxen, Badezimmern und Wohnräumen.",
-                    en: "Original photographs of completed installations by Bloch Bodenbeläge & Parkett — including verified work at Bremen Airport, medical practices, bathrooms, and private interiors.",
+                    de: "Architektonische Gestaltungsbeispiele für Bad, Naturstein und Wohnflächen. Aktuelle Baustellen- und Referenzfotos von Klevis Shehu finden Sie auch direkt im Google-Unternehmensprofil und werden nach Freigabe hier ergänzt.",
+                    en: "Architectural previews for bathrooms, natural stone, and living floors. Recent photos can also be viewed on our Google Business Profile and owner-supplied project photography will be published here upon approval.",
                   })}
                 </p>
+                <a
+                  href={BUSINESS.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-oak-dark hover:text-charcoal transition-colors"
+                >
+                  <span>{t({ de: "Fotos auf Google ansehen", en: "View Photos on Google" })}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </BlurFade>
             </div>
           </div>
 
-          {/* Category Filter Bar */}
           <div className="mt-10 flex flex-wrap items-center gap-2.5">
             {FILTERS.map((item) => {
               const active = filter === item.id;
@@ -100,13 +107,12 @@ export function GalleryClient() {
         </div>
       </section>
 
-      {/* Editorial Grid */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
             {visibleItems.map((item, idx) => {
               const span =
-                idx % 3 === 0 ? "lg:col-span-7" : idx % 3 === 1 ? "lg:col-span-5" : "lg:col-span-6";
+                idx % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5";
               return (
                 <figure key={item.id} className={`${span} group`}>
                   <button
@@ -142,12 +148,11 @@ export function GalleryClient() {
             })}
           </div>
 
-          {/* CTA under gallery */}
           <div className="mt-16 pt-12 border-t border-charcoal/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <p className="font-serif text-2xl sm:text-3xl text-charcoal">
               {t({
-                de: "Planen Sie ein ähnliches Projekt in Bremen?",
-                en: "Planning a similar project in Bremen?",
+                de: "Möchten Sie Ihr Bad oder Ihre Böden neu gestalten?",
+                en: "Looking to renovate your bathroom or tiled floors?",
               })}
             </p>
             <Link
@@ -161,7 +166,6 @@ export function GalleryClient() {
         </div>
       </section>
 
-      {/* Accessible Lightbox */}
       <AnimatePresence>
         {activeIndex !== null && visibleItems[activeIndex] && (
           <motion.div
@@ -174,15 +178,10 @@ export function GalleryClient() {
             className="fixed inset-0 z-[100] bg-charcoal-deep/95 flex flex-col items-center justify-center p-4 sm:p-8"
             onClick={() => setActiveIndex(null)}
           >
-            <div
-              className="relative w-full max-w-5xl"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between text-ivory mb-4">
                 <div>
-                  <p className="font-serif text-2xl">
-                    {t(visibleItems[activeIndex].title)}
-                  </p>
+                  <p className="font-serif text-2xl">{t(visibleItems[activeIndex].title)}</p>
                   <p className="text-xs text-ivory/65 tabular-nums">
                     {activeIndex + 1} / {visibleItems.length}
                   </p>
@@ -224,9 +223,7 @@ export function GalleryClient() {
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveIndex((activeIndex + 1) % visibleItems.length)
-                    }
+                    onClick={() => setActiveIndex((activeIndex + 1) % visibleItems.length)}
                     aria-label={locale === "de" ? "Nächstes Bild" : "Next image"}
                     className="h-10 w-10 inline-flex items-center justify-center border border-ivory/25 hover:border-oak hover:text-oak cursor-pointer"
                   >

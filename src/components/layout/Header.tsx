@@ -36,11 +36,7 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -62,10 +58,10 @@ export function Header() {
           className="group flex flex-col leading-none focus-visible:outline-offset-4"
         >
           <span className="font-serif text-2xl sm:text-[1.65rem] font-medium tracking-[-0.02em] text-charcoal transition-colors group-hover:text-oak-dark">
-            Bloch
+            {BUSINESS.shortName}
           </span>
           <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-charcoal/65">
-            {locale === "de" ? "Bodenbeläge & Parkett" : "Flooring & Parquet"}
+            {t(BUSINESS.subtitle)}
           </span>
         </Link>
 

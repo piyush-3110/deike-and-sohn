@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, ExternalLink, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Clock, ExternalLink, Loader2, MapPin, Phone, Star } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n/context";
 
 export function ContactClient() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -83,55 +83,43 @@ export function ContactClient() {
     }
   };
 
-  const directionsUrl =
-    "https://www.openstreetmap.org/search?query=Arster+Heerstr.+42%2C+28279+Bremen";
-
   return (
     <div className="bg-ivory py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-3xl pb-12 border-b border-charcoal/12">
           <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
-            {t({ de: "Kontaktieren Sie uns", en: "Get in Touch" })}
+            {t({ de: "Kontakt", en: "Contact" })}
           </h1>
           <p className="mt-4 text-base sm:text-lg leading-[1.75] text-charcoal/80">
             {t({
-              de: "Bereit für einen neuen Boden? Schreiben Sie uns oder rufen Sie uns an — wir freuen uns, Sie zu einem kostenlosen Beratungsgespräch zu treffen und alle Ihre Fragen zu beantworten.",
-              en: "Ready for a new floor? Write to us or call directly — we look forward to meeting you for a complimentary consultation and answering all your questions.",
+              de: "Sprechen Sie direkt mit Klevis Shehu über Ihr Fliesen-, Bad- oder Natursteinprojekt in Bremen-Burglesum und Umgebung.",
+              en: "Speak directly with Klevis Shehu about your tiling, bathroom, or natural stone project in Bremen-Burglesum and surrounding areas.",
             })}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Contact Details Column */}
+          {/* Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-6">
               <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
                 <Phone className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
-                <div>
+                <div className="space-y-1.5">
                   <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
-                    {t({ de: "Telefon", en: "Telephone" })}
+                    {t({ de: "Telefon (Mobil / Direkt)", en: "Telephone (Mobile / Direct)" })}
                   </p>
                   <a
                     href={BUSINESS.phoneHref}
-                    className="mt-1 block font-serif text-2xl sm:text-3xl tabular-nums text-charcoal hover:text-oak-dark transition-colors"
+                    className="block font-serif text-2xl sm:text-3xl tabular-nums text-charcoal hover:text-oak-dark transition-colors"
                   >
                     {BUSINESS.phoneDisplay}
                   </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
-                <Mail className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
-                <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
-                    {t({ de: "E-Mail", en: "Email" })}
+                  <p className="text-xs text-charcoal/65 tabular-nums">
+                    {t({ de: "Festnetz (Verzeichnis):", en: "Landline (directory):" })}{" "}
+                    <a href={BUSINESS.landlineHref} className="underline hover:text-charcoal">
+                      {BUSINESS.landlineDisplay}
+                    </a>
                   </p>
-                  <a
-                    href={BUSINESS.emailHref}
-                    className="mt-1 block font-serif text-2xl sm:text-3xl text-charcoal hover:text-oak-dark transition-colors break-all"
-                  >
-                    {BUSINESS.email}
-                  </a>
                 </div>
               </div>
 
@@ -139,57 +127,85 @@ export function ContactClient() {
                 <MapPin className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
-                    {t({ de: "Adresse", en: "Address" })}
+                    {t({ de: "Standort", en: "Location" })}
                   </p>
                   <p className="font-serif text-2xl text-charcoal">{BUSINESS.name}</p>
+                  <p className="text-sm text-charcoal/80">{BUSINESS.street}</p>
                   <p className="text-sm text-charcoal/80">
-                    {t({ de: "Inhaber", en: "Owner" })}: {BUSINESS.owner}
-                  </p>
-                  <p className="text-sm text-charcoal/80">
-                    {BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}
+                    {BUSINESS.postalCode} {BUSINESS.district}
                   </p>
                   <a
-                    href={directionsUrl}
+                    href={BUSINESS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-oak-dark hover:text-charcoal transition-colors"
                   >
-                    <span>{t({ de: "Anfahrt auf Karte öffnen", en: "Open Directions on Map" })}</span>
+                    <span>{t({ de: "Route in Google Maps öffnen", en: "Open Directions in Google Maps" })}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
+
+              <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
+                <Clock className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
+                    {t({ de: "Erreichbarkeit", en: "Opening Hours" })}
+                  </p>
+                  <p className="text-sm font-medium text-charcoal">
+                    {locale === "de" ? BUSINESS.openingHours.de : BUSINESS.openingHours.en}
+                  </p>
+                  <p className="text-xs text-charcoal/60">
+                    {locale === "de" ? BUSINESS.openingHours.noteDe : BUSINESS.openingHours.noteEn}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            {/* Owner-confirmation placeholder for opening hours */}
-            <div className="bg-ivory-warm p-5 border-l-2 border-oak text-xs leading-relaxed text-charcoal/75">
-              <p className="font-medium text-charcoal mb-1">
-                {t({ de: "Beratung & Erreichbarkeit", en: "Consultations & Hours" })}
-              </p>
-              <p>
-                {t({
-                  de: "Persönliche Beratungstermine finden nach Vereinbarung statt. (Hinweis: Konkrete telefonische Geschäftszeiten werden nach Bestätigung durch den Inhaber ergänzt.)",
-                  en: "Personal consultations take place by appointment. (Note: Specific telephone hours will be published once confirmed by the owner.)",
-                })}
-              </p>
+            <div className="bg-ivory-warm p-6 border-l-2 border-oak space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-charcoal">
+                <Star className="h-4 w-4 fill-oak text-oak" />
+                <span className="tabular-nums">
+                  {BUSINESS.googleRating} / 5 ({BUSINESS.googleReviewCount}{" "}
+                  {t({ de: "Google-Bewertungen", en: "Google reviews" })})
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-4 text-xs font-medium uppercase tracking-[0.1em]">
+                <a
+                  href={BUSINESS.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-charcoal hover:text-oak-dark underline"
+                >
+                  {t({ de: "Google-Profil", en: "Google Profile" })}
+                </a>
+                <a
+                  href={BUSINESS.googleWriteReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-oak-dark hover:text-charcoal underline"
+                >
+                  {t({ de: "Bewerten Sie uns auf Google", en: "Leave us a Google review" })}
+                </a>
+              </div>
             </div>
 
             <div className="bg-charcoal text-ivory p-7 space-y-4">
               <h2 className="font-serif text-2xl font-normal">
                 {t({
-                  de: "Konkretes Projekt geplant?",
-                  en: "Planning a specific flooring project?",
+                  de: "Detailliertes Angebot anfordern?",
+                  en: "Need a detailed quotation?",
                 })}
               </h2>
               <p className="text-sm text-ivory/75 leading-relaxed">
                 {t({
-                  de: "Nutzen Sie unser strukturiertes 8-Schritte-Angebotsformular mit optionalem Foto-Upload.",
-                  en: "Use our structured 8-step quotation form with optional photo upload.",
+                  de: "Nutzen Sie unser 8-Schritte-Angebotsformular mit Flächenangabe und optionalem Foto-Upload.",
+                  en: "Use our structured 8-step quotation form with area estimate and optional photo upload.",
                 })}
               </p>
               <Link
                 href="/angebot"
-                className="inline-flex items-center gap-2 bg-oak px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-charcoal-deep hover:bg-ivory transition-colors"
+                className="inline-flex items-center gap-2 bg-oak px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-white hover:bg-ivory hover:text-charcoal-deep transition-colors"
               >
                 <span>{t({ de: "Zum Angebotsformular", en: "Open Quotation Form" })}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -197,7 +213,7 @@ export function ContactClient() {
             </div>
           </div>
 
-          {/* Contact Form Column */}
+          {/* Form Column */}
           <div className="lg:col-span-7 bg-white border border-charcoal/12 p-6 sm:p-10">
             {result ? (
               <div className="space-y-5 py-4">
@@ -208,34 +224,25 @@ export function ContactClient() {
                   {result.deliveryConfigured
                     ? t({ de: "Nachricht erhalten!", en: "Message received!" })
                     : t({
-                        de: "Ihre Nachricht wurde geprüft.",
-                        en: "Your message has been validated.",
+                        de: "Ihre Nachricht wurde erfolgreich geprüft.",
+                        en: "Your message passed validation.",
                       })}
                 </h2>
                 {!result.deliveryConfigured && (
                   <p className="text-sm leading-relaxed text-charcoal/80 border-l-2 border-oak bg-ivory p-4">
                     {t({
-                      de: "Hinweis: Da der Live-E-Mail-Versand (SMTP) auf dieser Umgebung noch nicht konfiguriert ist, senden Sie Ihre Nachricht bitte direkt per E-Mail an office@frank-bloch.de oder rufen Sie uns an.",
-                      en: "Note: Because live SMTP email delivery is not yet configured in this environment, please send your message directly to office@frank-bloch.de or call us.",
+                      de: "Hinweis: Der automatische E-Mail-Versand (SMTP) sowie die offizielle Geschäfts-E-Mail-Adresse werden vor dem Livegang mit Klevis Shehu eingerichtet. Bis dahin erreichen Sie den Betrieb direkt telefonisch unter +49 176 64850008.",
+                      en: "Note: Automated SMTP email delivery and the official business email address will be configured with Klevis Shehu prior to launch. In the meantime, please call +49 176 64850008 directly.",
                     })}
                   </p>
                 )}
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent("Kontaktanfrage")}&body=${encodeURIComponent(`${message}\n\nName: ${name}\nTelefon: ${phone}\nE-Mail: ${email}`)}`}
-                    className="inline-flex items-center gap-2 bg-charcoal px-5 py-3 text-sm font-medium text-ivory hover:bg-oak-dark"
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span>{BUSINESS.email}</span>
-                  </a>
-                  <a
-                    href={BUSINESS.phoneHref}
-                    className="inline-flex items-center gap-2 border border-charcoal/25 px-5 py-3 text-sm font-medium tabular-nums text-charcoal"
-                  >
-                    <Phone className="h-4 w-4 text-oak-dark" />
-                    <span>{BUSINESS.phoneShort}</span>
-                  </a>
-                </div>
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tabular-nums text-ivory hover:bg-oak-dark"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>{BUSINESS.phoneDisplay}</span>
+                </a>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">

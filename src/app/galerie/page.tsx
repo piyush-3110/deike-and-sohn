@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
 
 export const metadata: Metadata = {
-  title: "Galerie & Referenzen | Bloch Bodenbeläge & Parkett Bremen",
+  title: "Galerie & Materialwelten | Klevis Shehu Fliesenfachbetrieb Bremen",
   description:
-    "Ausgewählte Referenzarbeiten von Bloch Bodenbeläge & Parkett in Bremen: Flughafen Bremen, Arztpraxis, Badezimmer und Wohnraum-Verlegungen.",
-  alternates: {
-    canonical: "/galerie",
-  },
+    "Materialwelten und Gestaltungsbeispiele für Fliesen, Naturstein, Badsanierung und Feinsteinzeug von Klevis Shehu Fliesenfachbetrieb in Bremen.",
+  alternates: { canonical: "/galerie" },
 };
 
 export default function GalleryPage() {

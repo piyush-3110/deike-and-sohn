@@ -25,13 +25,17 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.websiteUrl),
   title: {
-    default: "Bodenleger Bremen | Bloch Bodenbeläge & Parkett — Über 35 Jahre Erfahrung",
+    default: "Fliesenleger Bremen | Klevis Shehu Fliesenfachbetrieb — 5,0 ★ auf Google",
     template: "%s",
   },
   description:
-    "Bloch Bodenbeläge & Parkett in Bremen: Über 35 Jahre Erfahrung in Parkett, Dielenböden, Laminat, Teppichboden, Linoleum, PVC, Gummibelägen, Estricharbeiten und Sonnenschutz.",
+    "Klevis Shehu Fliesenfachbetrieb in Bremen-Burglesum: Fliesenarbeiten, Badsanierung, Naturstein, Bodenarbeiten, Estrich, Fugenarbeiten und Fußbodenheizung. 5,0 Sterne bei 25 Google-Bewertungen.",
   alternates: {
     canonical: "/",
+    languages: {
+      "de-DE": "/",
+      en: "/?lang=en",
+    },
   },
   openGraph: {
     type: "website",
@@ -39,15 +43,15 @@ export const metadata: Metadata = {
     alternateLocale: "en_GB",
     url: BUSINESS.websiteUrl,
     siteName: BUSINESS.name,
-    title: "Bloch Bodenbeläge & Parkett — Bodenleger in Bremen",
+    title: "Klevis Shehu Fliesenfachbetrieb — Fliesenleger in Bremen",
     description:
-      "Fachgerechte Bodenverlegung in Bremen und umzu: Parkett, Dielenböden, Laminat, Linoleum, PVC, Teppichboden, Gummibeläge, Estrich und Sonnenschutz.",
+      "Fachgerechte Fliesen-, Naturstein-, Bad-, Estrich- und Fugenarbeiten in Bremen-Burglesum und Umgebung.",
     images: [
       {
-        url: "/images/hero-oak-parquet.jpg",
+        url: "/images/klevis/hero-tile-architecture.jpg",
         width: 1600,
         height: 900,
-        alt: "Bloch Bodenbeläge & Parkett — Eichenparkett in Bremen",
+        alt: "Klevis Shehu Fliesenfachbetrieb — Architektonische Fliesen- und Natursteinarbeiten in Bremen",
       },
     ],
   },

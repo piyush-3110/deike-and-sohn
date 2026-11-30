@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/angebot",
     "/impressum",
     "/datenschutz",
-    "/agb",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: now,

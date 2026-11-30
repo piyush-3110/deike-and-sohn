@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, ArrowUpRight, Star } from "lucide-react";
 import { BUSINESS, SERVICES } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n/context";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
@@ -13,26 +13,25 @@ export function Footer() {
   return (
     <footer className="bg-charcoal text-ivory border-t border-ivory/10">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 pt-16 pb-12">
-        {/* Top Row: Brand & Direct Action */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-ivory/12">
           <div className="lg:col-span-5 space-y-5">
             <div>
               <p className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-ivory">
-                Bloch Bodenbeläge &amp; Parkett
+                {BUSINESS.name}
               </p>
-              <p className="mt-2 text-sm text-ivory/65 max-w-md leading-relaxed">
+              <p className="mt-2 text-sm text-ivory/70 max-w-md leading-relaxed">
                 {t({
-                  de: "Über 35 Jahre Erfahrung im Bodenlegerhandwerk — persönliche Beratung und fachgerechte Verlegung für private und gewerbliche Räume in Bremen und umzu.",
-                  en: "Over 35 years of flooring craftsmanship — personal consultation and precision installation for private residences and commercial spaces in Bremen and surrounding areas.",
+                  de: "Ihr Fliesenfachbetrieb in Bremen-Burglesum für präzise Fliesen-, Naturstein-, Bad-, Estrich- und Fugenarbeiten.",
+                  en: "Your specialist tile contractor in Bremen-Burglesum for precision tiling, natural stone, bathrooms, screed, and grouting.",
                 })}
               </p>
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/angebot"
-                className="inline-flex items-center gap-2 bg-oak px-5 py-3 text-xs font-medium tracking-[0.06em] uppercase text-charcoal-deep transition-colors hover:bg-ivory"
+                className="inline-flex items-center gap-2 bg-oak px-5 py-3 text-xs font-medium tracking-[0.06em] uppercase text-white transition-colors hover:bg-ivory hover:text-charcoal-deep"
               >
-                <span>{t({ de: "Kostenloses Angebot anfordern", en: "Request a Free Quote" })}</span>
+                <span>{t({ de: "Angebot anfordern", en: "Request a Quote" })}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <LanguageToggle variant="dark" />
@@ -44,7 +43,7 @@ export function Footer() {
             <h2 className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-oak mb-5">
               {t({ de: "Leistungen", en: "Services" })}
             </h2>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ivory/75">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ivory/75">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
                   <Link
@@ -85,11 +84,16 @@ export function Footer() {
               </div>
               <div>
                 <a
-                  href={BUSINESS.emailHref}
-                  className="inline-flex items-center gap-2.5 hover:text-oak transition-colors"
+                  href={BUSINESS.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs text-ivory/75 hover:text-oak transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-oak shrink-0" aria-hidden="true" />
-                  <span>{BUSINESS.email}</span>
+                  <Star className="h-3.5 w-3.5 fill-oak text-oak" aria-hidden="true" />
+                  <span>
+                    {BUSINESS.googleRating} / 5 ({BUSINESS.googleReviewCount}{" "}
+                    {locale === "de" ? "Google-Bewertungen" : "Google reviews"})
+                  </span>
                 </a>
               </div>
             </address>
@@ -99,8 +103,7 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ivory/55">
           <p>
-            © {new Date().getFullYear()} {BUSINESS.name} —{" "}
-            {locale === "de" ? "Inhaber" : "Owner"} {BUSINESS.owner}
+            © {new Date().getFullYear()} {BUSINESS.name} — {BUSINESS.district}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/ueber-uns" className="hover:text-ivory transition-colors">
@@ -114,9 +117,6 @@ export function Footer() {
             </Link>
             <Link href="/datenschutz" className="hover:text-ivory transition-colors">
               {t({ de: "Datenschutz", en: "Privacy Policy" })}
-            </Link>
-            <Link href="/agb" className="hover:text-ivory transition-colors">
-              {t({ de: "AGB", en: "Terms" })}
             </Link>
           </div>
         </div>

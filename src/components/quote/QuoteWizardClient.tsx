@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Check,
   Loader2,
-  Mail,
   Phone,
   Upload,
   X,
@@ -98,8 +97,8 @@ export function QuoteWizardClient() {
     if (step === 1 && services.length === 0) {
       setStepError(
         t({
-          de: "Bitte wählen Sie mindestens eine gewünschte Bodenarbeit aus.",
-          en: "Please select at least one flooring service.",
+          de: "Bitte wählen Sie mindestens eine gewünschte Leistung aus.",
+          en: "Please select at least one service.",
         })
       );
       return false;
@@ -240,16 +239,6 @@ export function QuoteWizardClient() {
     }
   };
 
-  const selectedServiceNames = services
-    .map((slug) => SERVICES.find((s) => s.slug === slug))
-    .filter(Boolean)
-    .map((s) => t(s!.name))
-    .join(", ");
-
-  const mailtoBody = encodeURIComponent(
-    `Anfrage über bloch-boden.de\nLeistungen: ${selectedServiceNames}\nObjekt: ${propertyType}\nStandort/PLZ: ${postalCode}\nFläche: ${areaSqm} m²\nZeitraum: ${timeline}\nBeschreibung: ${description}\nName: ${name}\nTelefon: ${phone}\nE-Mail: ${email}`
-  );
-
   if (submittedResult) {
     return (
       <div className="bg-white border border-charcoal/12 p-8 sm:p-12 space-y-6">
@@ -283,33 +272,26 @@ export function QuoteWizardClient() {
             </p>
             <p>
               {t({
-                de: "Ihre Eingaben wurden serverseitig erfolgreich validiert. Da die SMTP-E-Mail-Anbindung auf dieser Entwicklungsumgebung noch nicht mit Zugangsdaten hinterlegt ist, wurde noch keine E-Mail automatisch versendet. Sie können Ihre Angaben jetzt mit einem Klick per E-Mail an Frank Bloch senden oder direkt anrufen:",
-                en: "Your inputs passed server-side validation. Because SMTP credentials are not yet configured in this environment, no automated email has been dispatched yet. You can forward your summary to Frank Bloch in one click or call directly:",
+                de: "Ihre Projektangaben wurden serverseitig erfolgreich validiert. Da die E-Mail-Anbindung (SMTP) vor der Veröffentlichung noch mit den Zugangsdaten des Inhabers verbunden wird, wurde noch keine E-Mail versendet. Rufen Sie Klevis Shehu gerne direkt an:",
+                en: "Your project inputs passed server-side validation. Because SMTP email delivery is not yet connected with owner credentials before launch, no automated email has been sent yet. Please call Klevis Shehu directly:",
               })}
             </p>
           </div>
         ) : (
           <p className="text-base text-charcoal/80 leading-relaxed">
             {t({
-              de: "Wir melden uns zeitnah persönlich bei Ihnen, um Ihr Vorhaben zu besprechen.",
-              en: "We will contact you personally shortly to discuss your flooring project.",
+              de: "Wir melden uns zeitnah persönlich bei Ihnen, um Ihr Fliesenprojekt zu besprechen.",
+              en: "We will contact you personally shortly to discuss your tiling project.",
             })}
           </p>
         )}
 
-        <div className="flex flex-wrap gap-3.5 pt-2">
-          <a
-            href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent("Angebotsanfrage Bodenarbeiten")}&body=${mailtoBody}`}
-            className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors"
-          >
-            <Mail className="h-4 w-4" />
-            <span>{t({ de: "Anfrage per E-Mail senden", en: "Send summary via Email" })}</span>
-          </a>
+        <div className="pt-2">
           <a
             href={BUSINESS.phoneHref}
-            className="inline-flex items-center gap-2 border border-charcoal/25 px-6 py-3.5 text-sm font-medium tabular-nums text-charcoal hover:border-charcoal transition-colors"
+            className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tabular-nums text-ivory hover:bg-oak-dark transition-colors"
           >
-            <Phone className="h-4 w-4 text-oak-dark" />
+            <Phone className="h-4 w-4 text-oak" />
             <span>{BUSINESS.phoneDisplay}</span>
           </a>
         </div>
@@ -323,7 +305,6 @@ export function QuoteWizardClient() {
       noValidate
       className="bg-white border border-charcoal/12 p-6 sm:p-10 lg:p-12"
     >
-      {/* Honeypot field hidden from human visitors */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="quote-website">Website</label>
         <input
@@ -336,7 +317,6 @@ export function QuoteWizardClient() {
         />
       </div>
 
-      {/* Progress Header */}
       <div className="pb-6 mb-8 border-b border-charcoal/12">
         <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.14em] text-charcoal/65 tabular-nums">
           <span>
@@ -354,7 +334,6 @@ export function QuoteWizardClient() {
         </div>
       </div>
 
-      {/* Step Content */}
       <AnimatePresence mode="wait">
         <motion.div
           key={step}
@@ -364,13 +343,12 @@ export function QuoteWizardClient() {
           transition={{ duration: 0.2 }}
           className="min-h-[260px]"
         >
-          {/* STEP 1 */}
           {step === 1 && (
             <fieldset className="space-y-5">
               <legend className="font-serif text-2xl sm:text-3xl text-charcoal">
                 {t({
-                  de: "Welche Bodenarbeiten benötigen Sie?",
-                  en: "Which flooring services do you require?",
+                  de: "Welche Fliesen- oder Natursteinarbeiten planen Sie?",
+                  en: "Which tile or natural stone services do you need?",
                 })}
               </legend>
               <p className="text-sm text-charcoal/70">
@@ -404,7 +382,6 @@ export function QuoteWizardClient() {
             </fieldset>
           )}
 
-          {/* STEP 2 */}
           {step === 2 && (
             <fieldset className="space-y-5">
               <legend className="font-serif text-2xl sm:text-3xl text-charcoal">
@@ -419,16 +396,16 @@ export function QuoteWizardClient() {
                     id: "private" as const,
                     title: { de: "Privates Objekt", en: "Private Residence" },
                     desc: {
-                      de: "Wohnung, Einfamilienhaus, Altbau oder Neubau",
-                      en: "Apartment, house, renovation, or new build",
+                      de: "Bad, Küche, Wohnraum, Einfamilienhaus oder Wohnung",
+                      en: "Bathroom, kitchen, living area, house, or apartment",
                     },
                   },
                   {
                     id: "commercial" as const,
                     title: { de: "Gewerbliches Objekt", en: "Commercial Property" },
                     desc: {
-                      de: "Büro, Praxis, Ladenfläche, Gastronomie oder öffentliches Gebäude",
-                      en: "Office, practice, retail, hospitality, or public venue",
+                      de: "Praxis, Büro, Ladenfläche oder gewerbliche Räume",
+                      en: "Practice, office, retail, or commercial premises",
                     },
                   },
                 ].map((opt) => {
@@ -460,22 +437,15 @@ export function QuoteWizardClient() {
             </fieldset>
           )}
 
-          {/* STEP 3 */}
           {step === 3 && (
             <div className="space-y-5">
-              <label
-                htmlFor="quote-postal"
-                className="block font-serif text-2xl sm:text-3xl text-charcoal"
-              >
-                {t({
-                  de: "Projektstandort / Postleitzahl",
-                  en: "Project location / postal code",
-                })}
+              <label htmlFor="quote-postal" className="block font-serif text-2xl sm:text-3xl text-charcoal">
+                {t({ de: "Projektstandort / Postleitzahl", en: "Project location / postal code" })}
               </label>
               <p className="text-sm text-charcoal/70">
                 {t({
-                  de: "Wir sind für Sie in Bremen und umzu im Einsatz.",
-                  en: "We serve Bremen and surrounding areas.",
+                  de: "Wir sind in Bremen-Burglesum, Bremen-Nord und Umgebung für Sie da.",
+                  en: "We serve Bremen-Burglesum, North Bremen, and surrounding areas.",
                 })}
               </p>
               <input
@@ -486,28 +456,24 @@ export function QuoteWizardClient() {
                   setPostalCode(e.target.value);
                   setStepError("");
                 }}
-                placeholder={t({ de: "z. B. 28279 Bremen", en: "e.g. 28279 Bremen" })}
+                placeholder={t({ de: "z. B. 28717 Bremen", en: "e.g. 28717 Bremen" })}
                 className="w-full max-w-md border border-charcoal/25 bg-ivory/30 px-4 py-3.5 text-base text-charcoal placeholder:text-charcoal/45 focus:border-charcoal focus:outline-none"
               />
             </div>
           )}
 
-          {/* STEP 4 */}
           {step === 4 && (
             <div className="space-y-5">
-              <label
-                htmlFor="quote-area"
-                className="block font-serif text-2xl sm:text-3xl text-charcoal"
-              >
+              <label htmlFor="quote-area" className="block font-serif text-2xl sm:text-3xl text-charcoal">
                 {t({
                   de: "Ungefähre Fläche in Quadratmetern",
-                  en: "Approximate floor area in square meters",
+                  en: "Approximate tiled area in square meters",
                 })}
               </label>
               <p className="text-sm text-charcoal/70">
                 {t({
-                  de: "Eine grobe Einschätzung genügt — das exakte Aufmaß nehmen wir persönlich vor Ort.",
-                  en: "A rough estimate is sufficient — we take exact measurements personally on site.",
+                  de: "Eine grobe Schätzung genügt — das exakte Aufmaß nehmen wir vor Ort.",
+                  en: "A rough estimate is fine — we measure accurately on site.",
                 })}
               </p>
               <div className="relative max-w-md">
@@ -520,7 +486,7 @@ export function QuoteWizardClient() {
                     setAreaSqm(e.target.value);
                     setStepError("");
                   }}
-                  placeholder={t({ de: "z. B. 45", en: "e.g. 45" })}
+                  placeholder={t({ de: "z. B. 30", en: "e.g. 30" })}
                   className="w-full border border-charcoal/25 bg-ivory/30 px-4 py-3.5 pr-14 text-base tabular-nums text-charcoal placeholder:text-charcoal/45 focus:border-charcoal focus:outline-none"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-charcoal/60">
@@ -530,14 +496,10 @@ export function QuoteWizardClient() {
             </div>
           )}
 
-          {/* STEP 5 */}
           {step === 5 && (
             <fieldset className="space-y-5">
               <legend className="font-serif text-2xl sm:text-3xl text-charcoal">
-                {t({
-                  de: "Wann soll das Projekt beginnen?",
-                  en: "When would you like the project to start?",
-                })}
+                {t({ de: "Wann soll das Projekt beginnen?", en: "When should the project begin?" })}
               </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {TIMELINE_OPTIONS.map((opt) => {
@@ -567,22 +529,15 @@ export function QuoteWizardClient() {
             </fieldset>
           )}
 
-          {/* STEP 6 */}
           {step === 6 && (
             <div className="space-y-5">
-              <label
-                htmlFor="quote-desc"
-                className="block font-serif text-2xl sm:text-3xl text-charcoal"
-              >
-                {t({
-                  de: "Projektbeschreibung",
-                  en: "Project description",
-                })}
+              <label htmlFor="quote-desc" className="block font-serif text-2xl sm:text-3xl text-charcoal">
+                {t({ de: "Projektbeschreibung", en: "Project description" })}
               </label>
               <p className="text-sm text-charcoal/70">
                 {t({
-                  de: "Optional: Gibt es Besonderheiten wie Altbelag-Entfernung, Fußbodenheizung, Treppenstufen oder Wunschmaterialien?",
-                  en: "Optional: Any details such as old floor removal, underfloor heating, staircases, or preferred materials?",
+                  de: "Optional: Fliesenformat, Natursteinwunsch, bodengleiche Dusche, Altfliesen-Entfernung oder Fußbodenheizung.",
+                  en: "Optional: Tile format, natural stone preference, walk-in shower, old tile removal, or underfloor heating.",
                 })}
               </p>
               <textarea
@@ -591,27 +546,23 @@ export function QuoteWizardClient() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t({
-                  de: "Beschreiben Sie kurz Ihre Räume und Vorstellungen...",
-                  en: "Briefly describe your rooms and requirements...",
+                  de: "Beschreiben Sie kurz Ihr Vorhaben...",
+                  en: "Briefly describe your project...",
                 })}
                 className="w-full border border-charcoal/25 bg-ivory/30 px-4 py-3.5 text-base text-charcoal placeholder:text-charcoal/45 focus:border-charcoal focus:outline-none"
               />
             </div>
           )}
 
-          {/* STEP 7 */}
           {step === 7 && (
             <div className="space-y-5">
               <p className="font-serif text-2xl sm:text-3xl text-charcoal">
-                {t({
-                  de: "Optionaler Foto-Upload",
-                  en: "Optional photo upload",
-                })}
+                {t({ de: "Optionaler Foto-Upload", en: "Optional photo upload" })}
               </p>
               <p className="text-sm text-charcoal/70">
                 {t({
-                  de: "Fotos der aktuellen Räume oder des Untergrunds helfen bei der ersten Einschätzung (max. 5 Bilder, je bis 10 MB).",
-                  en: "Photos of the current rooms or subfloor help us assess your project (up to 5 images, max 10 MB each).",
+                  de: "Fotos des aktuellen Bades oder Untergrunds helfen bei der ersten Einschätzung (max. 5 Bilder, je bis 10 MB).",
+                  en: "Photos of the existing room or subfloor help us assess your project (up to 5 images, max 10 MB each).",
                 })}
               </p>
               <label className="flex flex-col items-center justify-center border border-dashed border-charcoal/30 bg-ivory/40 px-6 py-10 text-center cursor-pointer hover:border-oak-dark transition-colors">
@@ -652,14 +603,10 @@ export function QuoteWizardClient() {
             </div>
           )}
 
-          {/* STEP 8 */}
           {step === 8 && (
             <div className="space-y-5">
               <p className="font-serif text-2xl sm:text-3xl text-charcoal">
-                {t({
-                  de: "Ihre Kontaktdaten",
-                  en: "Your contact details",
-                })}
+                {t({ de: "Ihre Kontaktdaten", en: "Your contact details" })}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
@@ -723,16 +670,13 @@ export function QuoteWizardClient() {
                   className="mt-1 h-4 w-4 accent-charcoal"
                 />
                 <span>
-                  {t({
-                    de: "Ich habe die ",
-                    en: "I have read the ",
-                  })}
+                  {t({ de: "Ich habe die ", en: "I have read the " })}
                   <Link href="/datenschutz" className="underline text-charcoal hover:text-oak-dark">
                     {t({ de: "Datenschutzerklärung", en: "Privacy Policy" })}
                   </Link>
                   {t({
-                    de: " zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Angebotsanfrage gemäß DSGVO verarbeitet werden.",
-                    en: " and agree that my details may be processed in accordance with GDPR to handle my quotation request.",
+                    de: " zur Kenntnis genommen und bin mit der Verarbeitung meiner Angaben gemäß DSGVO einverstanden.",
+                    en: " and agree to the processing of my details in accordance with GDPR.",
                   })}
                 </span>
               </label>
@@ -741,17 +685,12 @@ export function QuoteWizardClient() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Validation Error */}
       {stepError && (
-        <div
-          role="alert"
-          className="mt-5 border-l-2 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
+        <div role="alert" className="mt-5 border-l-2 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900">
           {stepError}
         </div>
       )}
 
-      {/* Navigation Footer */}
       <div className="mt-8 pt-6 border-t border-charcoal/12 flex items-center justify-between gap-4">
         <button
           type="button"

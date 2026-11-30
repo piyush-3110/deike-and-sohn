@@ -8,6 +8,7 @@ import { BUSINESS } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n/context";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { GsapImageReveal } from "@/components/motion/GsapReveal";
+import { GoogleReviewsSection } from "@/components/reviews/GoogleReviewsSection";
 
 export function AboutClient() {
   const { t } = useLanguage();
@@ -21,8 +22,8 @@ export function AboutClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Über 35 Jahre Leidenschaft für schöne Böden in Bremen",
-                    en: "Over 35 Years of Passion for Fine Floors in Bremen",
+                    de: "Handwerkliche Präzision für Fliesen & Naturstein in Bremen",
+                    en: "Master Craftsmanship for Tile & Natural Stone in Bremen",
                   })}
                 </h1>
               </BlurFade>
@@ -31,8 +32,8 @@ export function AboutClient() {
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Bloch Bodenbeläge & Parkett steht unter der Leitung von Inhaber Frank Bloch für persönliche Beratung, präzises Bodenlegerhandwerk und verlässliche Ausführung im privaten wie gewerblichen Bereich.",
-                    en: "Led by owner Frank Bloch, Bloch Bodenbeläge & Parkett stands for personal consultation, precise flooring craftsmanship, and dependable execution across private and commercial interiors.",
+                    de: "Der Klevis Shehu Fliesenfachbetrieb mit Sitz in Bremen-Burglesum (Swinemünder Str. 6a) steht für akkurate Fliesen-, Platten- und Mosaiklegung, ehrliche Beratung und verlässliche Ausführung.",
+                    en: "Based in Bremen-Burglesum (Swinemünder Str. 6a), Klevis Shehu Fliesenfachbetrieb stands for accurate tile, slab, and mosaic installation, honest consultation, and dependable execution.",
                   })}
                 </p>
               </BlurFade>
@@ -41,16 +42,15 @@ export function AboutClient() {
         </div>
       </section>
 
-      {/* Editorial Narrative + Authentic Photography */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-6 space-y-6">
             <GsapImageReveal className="relative aspect-[4/3] w-full bg-ivory-warm">
               <Image
-                src="/images/craft-oak-detail.jpg"
+                src="/images/klevis/craft-stone-detail.jpg"
                 alt={t({
-                  de: "Handwerkliche Verarbeitung von Naturholz-Dielen",
-                  en: "Craftsmanship detail of natural wood plank flooring",
+                  de: "Präzise verlegte Naturstein- und Travertinfliesen",
+                  en: "Precision-laid natural travertine and basalt tiles",
                 })}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -59,10 +59,10 @@ export function AboutClient() {
             </GsapImageReveal>
             <GsapImageReveal className="relative aspect-[16/10] w-full bg-ivory-warm">
               <Image
-                src="/images/projects/arztpraxis-1.jpg"
+                src="/images/klevis/living-porcelain-floor.jpg"
                 alt={t({
-                  de: "Referenzprojekt Arztpraxis von Bloch Bodenbeläge & Parkett",
-                  en: "Medical practice reference project by Bloch Bodenbeläge & Parkett",
+                  de: "Großformatige Feinsteinzeugfliesen im Wohn- und Küchenbereich",
+                  en: "Large-format porcelain tiles in a modern living and kitchen space",
                 })}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -74,49 +74,34 @@ export function AboutClient() {
           <div className="lg:col-span-6 space-y-10">
             <div className="space-y-4">
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {t({ de: "Persönliche Beratung", en: "Personal Consultation" })}
+                {t({ de: "Direkter Ansprechpartner vor Ort", en: "Your Direct Contact on Site" })}
               </h2>
               <p className="text-base leading-[1.75] text-charcoal/80">
                 {t({
-                  de: "Nutzen Sie unsere über 35-jährige Erfahrung und lassen Sie sich persönlich beraten. Jeder Raum hat eigene Anforderungen an Belastbarkeit, Akustik, Untergrund und Pflege — im kostenlosen Erstgespräch finden wir gemeinsam den Bodenbelag, der dauerhaft zu Ihrem Projekt passt.",
-                  en: "Draw on over 35 years of hands-on experience through personal consultation. Every space places different demands on durability, acoustics, subfloor structure, and care — in an initial conversation we identify the flooring that genuinely fits your project.",
+                  de: "Von der ersten Begehung über die Auswahl geeigneter Verlegesysteme bis zur fertigen Fuge steht Ihnen Klevis Shehu persönlich zur Seite. So bleiben Absprachen klar und jedes Detail am Bau wird sorgfältig umgesetzt.",
+                  en: "From the initial site walkthrough and adhesive specification right through to the final grout line, Klevis Shehu is your direct personal contact — keeping communication clear and execution consistent.",
                 })}
               </p>
             </div>
 
             <div className="space-y-4 pt-8 border-t border-charcoal/12">
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {t({
-                  de: "Exzellenz und Professionalität",
-                  en: "Excellence and Professionalism",
-                })}
+                {t({ de: "Ganzheitlicher Blick auf den Untergrund", en: "A Complete View of the Substrate" })}
               </h2>
               <p className="text-base leading-[1.75] text-charcoal/80">
                 {t({
-                  de: "Ob privates Wohnzimmer, Badezimmer, Arztpraxis oder Großprojekt wie der Flughafen Bremen: Wir verbinden hochqualitative Materialien mit handwerklicher Sorgfalt und schrecken auch vor anspruchsvollen Untergründen oder verwinkelten Grundrissen nicht zurück.",
-                  en: "Whether a private living room, bathroom, medical practice, or a major venue such as Bremen Airport: we unite high-quality materials with meticulous workmanship and welcome demanding substrates and complex floorplans.",
+                  de: "Gute Fliesenarbeit beginnt weit vor der ersten Fliese: Wir betrachten Estrich, Ebenheit, Abdichtung im Feuchtraum und Fußbodenheizung als ein zusammenhängendes System für dauerhafte Qualität.",
+                  en: "Lasting tilework starts well before the first slab is set: we treat screed, flatness, wet-room waterproofing, and underfloor heating as one unified architectural system.",
                 })}
               </p>
             </div>
 
-            <div className="space-y-4 pt-8 border-t border-charcoal/12">
-              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {t({ de: "Zufriedenheit im Mittelpunkt", en: "Dedicated to Your Satisfaction" })}
-              </h2>
-              <p className="text-base leading-[1.75] text-charcoal/80">
-                {t({
-                  de: "Stellen Sie uns auf die Probe: Faire Preise, klare Absprachen und ein kompetentes Team sorgen dafür, dass Sie langfristig Freude an Ihrem neuen Boden haben.",
-                  en: "Put our craftsmanship to the test: fair pricing, clear communication, and a skilled team ensure lasting satisfaction with your finished floor.",
-                })}
-              </p>
-            </div>
-
-            <div className="pt-6 flex flex-wrap gap-3.5">
+            <div className="pt-4 flex flex-wrap gap-3.5">
               <Link
                 href="/angebot"
                 className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors"
               >
-                <span>{t({ de: "Beratungsgespräch anfragen", en: "Request a Consultation" })}</span>
+                <span>{t({ de: "Projekt anfragen", en: "Enquire About a Project" })}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <a
@@ -130,6 +115,8 @@ export function AboutClient() {
           </div>
         </div>
       </section>
+
+      <GoogleReviewsSection />
     </div>
   );
 }

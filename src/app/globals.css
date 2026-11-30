@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Architectural Craftsmanship Palette */
-  --color-charcoal: #252823;
-  --color-charcoal-deep: #1b1d19;
-  --color-oak: #b18a5b;
-  --color-oak-dark: #8e6b41;
-  --color-ivory: #f3f0e9;
-  --color-ivory-warm: #eae4d8;
-  --color-sage: #8b9186;
-  --color-sage-light: #d8dcd4;
+  /* Klevis Shehu Fliesenfachbetrieb — Travertine, Basalt Slate & Brushed Bronze */
+  --color-charcoal: #1d2124;
+  --color-charcoal-deep: #141719;
+  --color-oak: #9c6b4b;
+  --color-oak-dark: #7e5338;
+  --color-ivory: #f4f2ee;
+  --color-ivory-warm: #e7e3dc;
+  --color-sage: #767e85;
+  --color-sage-light: #d6dadf;
   --color-white: #ffffff;
 
   /* Typography */
@@ -30,24 +30,24 @@
 }
 
 html {
-  background-color: #f3f0e9;
-  color: #252823;
+  background-color: #f4f2ee;
+  color: #1d2124;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: #f3f0e9;
-  color: #252823;
+  background-color: #f4f2ee;
+  color: #1d2124;
   font-family: var(--font-manrope), system-ui, sans-serif;
   overflow-x: clip;
-  caret-color: #b18a5b;
+  caret-color: #9c6b4b;
 }
 
-/* Browser surfaces themed from palette */
+/* Browser surfaces themed from the architectural stone palette */
 ::selection {
-  background-color: #b18a5b;
+  background-color: #9c6b4b;
   color: #ffffff;
 }
 
@@ -56,25 +56,23 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #eae4d8;
+  background: #e7e3dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #8b9186;
+  background: #767e85;
   border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #252823;
+  background: #1d2124;
 }
 
-/* Accessible focus rings */
 :focus-visible {
-  outline: 2px solid #b18a5b;
+  outline: 2px solid #9c6b4b;
   outline-offset: 3px;
 }
 
-/* Editorial typography defaults */
 h1,
 h2,
 h3,
@@ -87,14 +85,20 @@ h3,
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural grain overlay for large dark surfaces */
+/* Architectural mineral grid texture for dark basalt surfaces */
 .surface-architectural {
-  background-color: #252823;
-  background-image: radial-gradient(
-    rgba(177, 138, 91, 0.08) 1px,
-    transparent 0
-  );
-  background-size: 32px 32px;
+  background-color: #1d2124;
+  background-image: linear-gradient(
+      to right,
+      rgba(244, 242, 238, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(244, 242, 238, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,12 +3,10 @@ import type { Metadata } from "next";
 import { QuotePageShell } from "@/components/quote/QuotePageShell";
 
 export const metadata: Metadata = {
-  title: "Angebot anfordern | Bloch Bodenbeläge & Parkett Bremen",
+  title: "Angebot anfordern | Klevis Shehu Fliesenfachbetrieb Bremen",
   description:
-    "Fordern Sie in 8 kurzen Schritten Ihr unverbindliches Angebot für Parkett, Dielen, Laminat, Linoleum, PVC, Teppichboden, Gummibeläge, Estrich oder Sonnenschutz in Bremen an.",
-  alternates: {
-    canonical: "/angebot",
-  },
+    "Fordern Sie Ihr unverbindliches Angebot für Fliesenarbeiten, Badsanierung, Naturstein, Bodenarbeiten, Estrich oder Fugenarbeiten in Bremen an.",
+  alternates: { canonical: "/angebot" },
 };
 
 export default function QuotePage() {

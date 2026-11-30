@@ -3,8 +3,8 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Datenschutzerklärung | Bloch Bodenbeläge & Parkett Bremen",
-  description: "Informationen zum Datenschutz und zur Datenverarbeitung gemäß DSGVO bei Bloch Bodenbeläge & Parkett.",
+  title: "Datenschutzerklärung | Klevis Shehu Fliesenfachbetrieb Bremen",
+  description: "Hinweise zum Datenschutz gemäß DSGVO für Klevis Shehu Fliesenfachbetrieb in Bremen.",
   alternates: { canonical: "/datenschutz" },
 };
 
@@ -13,7 +13,7 @@ export default function DatenschutzPage() {
     <div className="bg-ivory py-14 sm:py-20">
       <div className="mx-auto max-w-[820px] px-5 sm:px-8 space-y-8">
         <div className="border-l-2 border-oak bg-ivory-warm p-4 text-xs leading-relaxed text-charcoal/80">
-          <strong>Redaktioneller Hinweis vor Veröffentlichung:</strong> Diese Datenschutzerklärung basiert auf den bestehenden Angaben von bloch-boden.de. Bitte lassen Sie die vollständige DSGVO-Erklärung inklusive konkreter Angaben zu Hosting-Anbieter, E-Mail-Versand und etwaigen Analyse-Tools vor Veröffentlichung rechtlich prüfen.
+          <strong>Redaktioneller Hinweis vor Veröffentlichung:</strong> Diese Datenschutzerklärung dient als strukturierter Entwurf. Bitte ergänzen Sie vor dem Livegang den konkreten Hosting-Anbieter, die offizielle E-Mail-Adresse sowie den E-Mail-Versanddienstleister und lassen Sie den Text juristisch prüfen.
         </div>
 
         <h1 className="font-serif text-4xl sm:text-5xl font-normal text-charcoal">
@@ -21,22 +21,16 @@ export default function DatenschutzPage() {
         </h1>
 
         <div className="space-y-6 text-sm sm:text-base leading-[1.75] text-charcoal/85">
-          <p>
-            Um unsere Informationspflichten nach der Datenschutz-Grundverordnung (DSGVO) zu erfüllen, stellen wir Ihnen nachfolgend unsere Grundsätze der Datenverarbeitung bei der Firma {BUSINESS.name} dar.
-          </p>
-
           <section className="space-y-1">
-            <h2 className="font-serif text-2xl text-charcoal">
-              1. Verantwortlicher für die Datenverarbeitung
-            </h2>
+            <h2 className="font-serif text-2xl text-charcoal">1. Verantwortlicher</h2>
             <p>{BUSINESS.name}</p>
             <p>{BUSINESS.owner}</p>
             <p>
               {BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}
             </p>
-            <p>E-Mail: {BUSINESS.email}</p>
+            <p>Telefon: {BUSINESS.phoneDisplay}</p>
             <p>
-              Weitere Angaben finden Sie in unserem{" "}
+              Weitere Angaben siehe{" "}
               <Link href="/impressum" className="underline hover:text-oak-dark">
                 Impressum
               </Link>
@@ -45,31 +39,23 @@ export default function DatenschutzPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-serif text-2xl text-charcoal">
-              2. Zwecke und Rechtsgrundlagen der Verarbeitung
-            </h2>
+            <h2 className="font-serif text-2xl text-charcoal">2. Verarbeitung von Kontakt- &amp; Angebotsanfragen</h2>
             <p>
-              Wenn wir personenbezogene Daten von Ihnen erhalten (z. B. über unser Kontakt- oder Angebotsformular, per E-Mail oder Telefon), verarbeiten wir diese grundsätzlich nur für die Zwecke, für die wir sie erhalten oder erhoben haben.
-            </p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)</li>
-              <li>Erfüllung von Verträgen bzw. vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO)</li>
-              <li>Erfüllung einer rechtlichen Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO)</li>
-              <li>Interessenabwägung (Art. 6 Abs. 1 lit. f DSGVO)</li>
-            </ul>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-serif text-2xl text-charcoal">3. Speicherdauer</h2>
-            <p>
-              Wir verarbeiten personenbezogene Daten nur solange, wie dies für den jeweiligen Zweck erforderlich ist. Soweit gesetzliche Aufbewahrungspflichten bestehen — z. B. im Handels- oder Steuerrecht — werden die betreffenden Daten für die Dauer der Aufbewahrungspflicht gespeichert und anschließend geprüft bzw. gelöscht.
+              Wenn Sie uns per Telefon oder über ein Formular auf dieser Website kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage sowie zur Durchführung vorvertraglicher Maßnahmen gemäß Art. 6 Abs. 1 lit. b bzw. lit. a DSGVO verarbeitet.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-serif text-2xl text-charcoal">4. Ihre Rechte als betroffene Person</h2>
+            <h2 className="font-serif text-2xl text-charcoal">3. Externe Links (Google Maps &amp; Google-Bewertungen)</h2>
             <p>
-              Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerruf einer erteilten Einwilligung (Art. 7 Abs. 3 DSGVO) und Widerspruch (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu.
+              Diese Website bindet keine externen Tracking-Skripte oder Google-Maps-iFrames ohne Einwilligung ein. Verweise auf Google Maps und das Google-Unternehmensprofil erfolgen als normale externe Links; erst beim Anklicken gelten die Datenschutzbestimmungen von Google.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl text-charcoal">4. Ihre Betroffenenrechte</h2>
+            <p>
+              Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO) und Beschwerde bei der zuständigen Datenschutz-Aufsichtsbehörde (Die Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien Hansestadt Bremen).
             </p>
           </section>
         </div>

@@ -7,8 +7,7 @@ export function LocalBusinessJsonLd() {
     "@type": "HomeAndConstructionBusiness",
     name: BUSINESS.name,
     url: BUSINESS.websiteUrl,
-    telephone: "+4942187189503",
-    email: BUSINESS.email,
+    telephone: "+4917664850008",
     founder: {
       "@type": "Person",
       name: BUSINESS.owner,
@@ -29,10 +28,17 @@ export function LocalBusinessJsonLd() {
       "@type": "City",
       name: "Bremen",
     },
-    vatID: BUSINESS.vatId,
+    sameAs: [BUSINESS.googleProfileUrl],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: BUSINESS.googleRatingNumeric,
+      reviewCount: BUSINESS.googleReviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Bodenbeläge, Parkett, Estrich & Sonnenschutz",
+      name: "Fliesen-, Naturstein-, Bad-, Estrich- & Fugenarbeiten",
       itemListElement: SERVICES.map((s) => ({
         "@type": "Offer",
         itemOffered: {

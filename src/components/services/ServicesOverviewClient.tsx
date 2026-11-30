@@ -10,11 +10,10 @@ import { BlurFade } from "@/components/motion/BlurFade";
 import { GsapImageReveal } from "@/components/motion/GsapReveal";
 
 export function ServicesOverviewClient() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <div className="bg-ivory">
-      {/* Header Band */}
       <section className="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-charcoal/12">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -22,8 +21,8 @@ export function ServicesOverviewClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Bodenbeläge, Estrich & Sonnenschutz aus Meisterhand",
-                    en: "Flooring, Screed & Sun Protection Crafted to Last",
+                    de: "Fliesen, Naturstein, Bad & Estrich aus einer Hand",
+                    en: "Tile, Natural Stone, Bathrooms & Screed from One Hand",
                   })}
                 </h1>
               </BlurFade>
@@ -32,8 +31,8 @@ export function ServicesOverviewClient() {
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Egal welcher Belag, kommerziell oder privat — bei Bloch Bodenbeläge & Parkett bieten wir jede Art von Bodenbelagsarbeiten, Estrichherstellung und Sonnenschutzanlagen in Bremen und umzu.",
-                    en: "Whether residential or commercial — Bloch Bodenbeläge & Parkett delivers every confirmed flooring discipline, screed work, and sun protection installation in Bremen and surrounding areas.",
+                    de: "Bei Klevis Shehu Fliesenfachbetrieb erhalten Sie präzise Handwerksarbeit für Wand, Boden, Bad und Untergrund in Bremen-Burglesum, Bremen-Nord und Umgebung.",
+                    en: "At Klevis Shehu Fliesenfachbetrieb you receive precision craftsmanship for walls, floors, bathrooms, and substrates across Bremen-Burglesum, North Bremen, and surrounding areas.",
                   })}
                 </p>
               </BlurFade>
@@ -42,7 +41,6 @@ export function ServicesOverviewClient() {
         </div>
       </section>
 
-      {/* Editorial Alternated Service Showcase */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-24">
           {SERVICES.map((service, idx) => {
@@ -52,9 +50,7 @@ export function ServicesOverviewClient() {
                 key={service.slug}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pb-16 sm:pb-24 border-b border-charcoal/12 last:border-b-0 last:pb-0"
               >
-                <div
-                  className={`lg:col-span-6 ${reversed ? "lg:order-2" : "lg:order-1"}`}
-                >
+                <div className={`lg:col-span-6 ${reversed ? "lg:order-2" : "lg:order-1"}`}>
                   <Link href={`/leistungen/${service.slug}`} className="block group">
                     <GsapImageReveal className="relative aspect-[16/10] w-full bg-ivory-warm">
                       <Image
@@ -68,9 +64,7 @@ export function ServicesOverviewClient() {
                   </Link>
                 </div>
 
-                <div
-                  className={`lg:col-span-6 space-y-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}
-                >
+                <div className={`lg:col-span-6 space-y-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}>
                   <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-charcoal">
                     <Link
                       href={`/leistungen/${service.slug}`}
@@ -83,14 +77,12 @@ export function ServicesOverviewClient() {
                     {t(service.overview)}
                   </p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-charcoal/75">
-                    {service.benefits[t({ de: "de", en: "en" }) as "de" | "en"].map(
-                      (benefit) => (
-                        <li key={benefit} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-oak" />
-                          <span>{benefit}</span>
-                        </li>
-                      )
-                    )}
+                    {service.benefits[locale].map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-oak" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
                   </ul>
                   <div className="pt-4 flex flex-wrap items-center gap-4">
                     <Link
@@ -114,27 +106,26 @@ export function ServicesOverviewClient() {
         </div>
       </section>
 
-      {/* Bottom Consultation Strip */}
       <section className="bg-charcoal text-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal">
               {t({
-                de: "Unsicher, welcher Bodenbelag zu Ihren Räumen passt?",
-                en: "Unsure which flooring best fits your space?",
+                de: "Beratung zu Fliesenformat, Abdichtung oder Untergrund gewünscht?",
+                en: "Need advice on tile format, waterproofing, or subfloor prep?",
               })}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-ivory/75">
               {t({
-                de: "Frank Bloch berät Sie persönlich und unverbindlich in Bremen und umzu.",
-                en: "Frank Bloch advises you personally and with no obligation in Bremen and surrounding areas.",
+                de: "Klevis Shehu berät Sie persönlich und ehrlich vor Ort in Bremen.",
+                en: "Klevis Shehu advises you personally and honestly on site in Bremen.",
               })}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/angebot"
-              className="inline-flex items-center gap-2 bg-oak px-6 py-3.5 text-sm font-medium text-charcoal-deep hover:bg-ivory transition-colors"
+              className="inline-flex items-center gap-2 bg-oak px-6 py-3.5 text-sm font-medium text-white hover:bg-ivory hover:text-charcoal-deep transition-colors"
             >
               <span>{t({ de: "Angebot anfordern", en: "Request a Quote" })}</span>
               <ArrowUpRight className="h-4 w-4" />

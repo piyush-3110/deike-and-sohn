@@ -1,75 +1,57 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
-import { useLanguage } from "@/lib/i18n/context";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { switchLocalePath } from "@/lib/i18n/routes";
+import type { Locale } from "@/lib/i18n/config";
 
-interface LanguageToggleProps {
-  variant?: "light" | "dark";
-  className?: string;
-}
+export function LanguageToggle({
+  locale,
+  inverted = false,
+}: {
+  locale: Locale;
+  inverted?: boolean;
+}) {
+  const pathname = usePathname() || `/${locale}`;
+  const deHref = switchLocalePath(pathname, "de");
+  const enHref = switchLocalePath(pathname, "en");
 
-export function LanguageToggle({ variant = "light", className }: LanguageToggleProps) {
-  const { locale, setLocale } = useLanguage();
-  const isDark = variant === "dark";
+  const activeCls = inverted
+    ? "bg-plaster text-pine font-semibold"
+    : "bg-pine text-plaster font-semibold";
+  const idleCls = inverted
+    ? "text-plaster/75 hover:text-plaster"
+    : "text-muted hover:text-pine";
 
   return (
     <div
       role="group"
       aria-label={locale === "de" ? "Sprache wählen" : "Select language"}
-      className={cn(
-        "relative inline-flex items-center p-0.5 border text-xs font-medium tracking-[0.08em] uppercase select-none",
-        isDark
-          ? "border-ivory/25 bg-charcoal-deep/60"
-          : "border-charcoal/20 bg-ivory-warm/70",
-        className
-      )}
+      className={`inline-flex items-center border ${
+        inverted ? "border-plaster/25" : "border-rule"
+      } text-xs tracking-wide`}
     >
-      <button
-        type="button"
-        onClick={() => setLocale("de")}
-        aria-pressed={locale === "de"}
-        className={cn(
-          "relative z-10 px-2.5 py-1 transition-colors duration-200 cursor-pointer",
-          locale === "de"
-            ? "text-white"
-            : isDark
-              ? "text-ivory/65 hover:text-ivory"
-              : "text-charcoal/65 hover:text-charcoal"
-        )}
+      <Link
+        href={deHref}
+        hrefLang="de"
+        aria-current={locale === "de" ? "true" : undefined}
+        className={`px-2.5 py-1.5 transition-colors ${
+          locale === "de" ? activeCls : idleCls
+        }`}
       >
-        {locale === "de" && (
-          <motion.span
-            layoutId={`lang-pill-${variant}`}
-            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="absolute inset-0 -z-10 bg-charcoal"
-          />
-        )}
         DE
-      </button>
-      <button
-        type="button"
-        onClick={() => setLocale("en")}
-        aria-pressed={locale === "en"}
-        className={cn(
-          "relative z-10 px-2.5 py-1 transition-colors duration-200 cursor-pointer",
-          locale === "en"
-            ? "text-white"
-            : isDark
-              ? "text-ivory/65 hover:text-ivory"
-              : "text-charcoal/65 hover:text-charcoal"
-        )}
+      </Link>
+      <Link
+        href={enHref}
+        hrefLang="en"
+        aria-current={locale === "en" ? "true" : undefined}
+        className={`px-2.5 py-1.5 transition-colors ${
+          locale === "en" ? activeCls : idleCls
+        }`}
       >
-        {locale === "en" && (
-          <motion.span
-            layoutId={`lang-pill-${variant}`}
-            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="absolute inset-0 -z-10 bg-oak-dark"
-          />
-        )}
         EN
-      </button>
+      </Link>
     </div>
   );
 }

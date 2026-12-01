@@ -1,76 +1,42 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
-import type { Locale, BilingualText } from "@/lib/business";
+import React, { createContext, useContext, useEffect } from "react";
+import { pick, type BilingualText, type Locale } from "./config";
 
-interface LanguageContextValue {
+interface LocaleContextValue {
   locale: Locale;
-  setLocale: (next: Locale) => void;
-  toggleLocale: () => void;
   t: (text: BilingualText) => string;
 }
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "dagal-dachdeckerei-locale";
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Default strictly to German ("de") on initial render
-  const [locale, setLocaleState] = useState<Locale>("de");
-
+export function LocaleProvider({
+  locale,
+  children,
+}: {
+  locale: Locale;
+  children: React.ReactNode;
+}) {
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "de" || saved === "en") {
-        setLocaleState(saved);
-        document.documentElement.lang = saved;
-      } else {
-        document.documentElement.lang = "de";
-      }
-    } catch {
-      document.documentElement.lang = "de";
-    }
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // ignore storage restrictions
-    }
-  }, []);
-
-  const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => {
-      const next: Locale = prev === "de" ? "en" : "de";
-      document.documentElement.lang = next;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // ignore storage restrictions
-      }
-      return next;
-    });
-  }, []);
-
-  const t = useCallback(
-    (text: BilingualText) => (locale === "en" ? text.en : text.de),
-    [locale]
-  );
+  const t = (text: BilingualText) => pick(text, locale);
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, toggleLocale, t }}>
+    <LocaleContext.Provider value={{ locale, t }}>
       {children}
-    </LanguageContext.Provider>
+    </LocaleContext.Provider>
   );
 }
 
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
+export function useLocale(): LocaleContextValue {
+  const ctx = useContext(LocaleContext);
   if (!ctx) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+    return {
+      locale: "de",
+      t: (text: BilingualText) => text.de,
+    };
   }
   return ctx;
 }

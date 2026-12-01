@@ -1,6 +1,5 @@
-import React from "react";
-import { HomeClient } from "@/components/home/HomeClient";
+import { redirect } from "next/navigation";
 
-export default function HomePage() {
-  return <HomeClient />;
+export default function RootRedirectPage() {
+  redirect("/de");
 }

@@ -1,120 +1,172 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { Phone, MapPin, ArrowUpRight, Star } from "lucide-react";
-import { BUSINESS, SERVICES } from "@/lib/business";
-import { useLanguage } from "@/lib/i18n/context";
-import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
+import { SERVICES } from "@/lib/services";
+import { pick, type Locale } from "@/lib/i18n/config";
+import { routePath } from "@/lib/i18n/routes";
+import { LanguageToggle } from "./LanguageToggle";
 
-export function Footer() {
-  const { t, locale } = useLanguage();
-
+export function Footer({ locale }: { locale: Locale }) {
   return (
-    <footer className="bg-charcoal text-ivory border-t border-ivory/10">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 pt-16 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-ivory/12">
-          <div className="lg:col-span-5 space-y-5">
-            <div>
-              <p className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-ivory">
-                {BUSINESS.name}
-              </p>
-              <p className="mt-2 text-sm text-ivory/70 max-w-md leading-relaxed">
-                {t({
-                  de: "Langjährige Erfahrung seit 1993 — Ihr verlässlicher Dachdeckerbetrieb in Bremen für Steildach, Dachreparatur, Flachdach, Dämmung, Trockenbau sowie Pflaster- und Zaunarbeiten.",
-                  en: "Trusted craftsmanship since 1993 — your dependable roofing contractor in Bremen for pitched roofs, repairs, flat roofs, insulation, drywall, and paving.",
-                })}
-              </p>
+    <footer className="bg-pine-deep text-plaster border-t border-plaster/10">
+      <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Company Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center border border-plaster/20 bg-pine">
+                <svg viewBox="0 0 64 64" fill="none" className="h-7 w-7" aria-hidden="true">
+                  <path d="M12 31L32 14L52 31" stroke="#F5F3EE" strokeWidth="4" strokeLinecap="square" />
+                  <path d="M19 31V50H45V31" stroke="#F5F3EE" strokeWidth="3.5" strokeLinecap="square" />
+                  <rect x="26" y="34" width="12" height="16" fill="#4E733B" />
+                  <path d="M22 28L32 19.5L42 28" stroke="#A34E2E" strokeWidth="3" strokeLinecap="square" />
+                </svg>
+              </span>
+              <div>
+                <p className="font-serif text-xl font-medium text-plaster">
+                  {BUSINESS.legalName}
+                </p>
+                <p className="text-xs tracking-[0.14em] uppercase text-plaster/65">
+                  {BUSINESS.brandName} · {BUSINESS.systems.blowIn}
+                </p>
+              </div>
             </div>
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/angebot"
-                className="inline-flex items-center gap-2 bg-oak px-5 py-3 text-xs font-medium tracking-[0.06em] uppercase text-white transition-colors hover:bg-ivory hover:text-charcoal-deep"
-              >
-                <span>{t({ de: "Angebot anfordern", en: "Request a Quote" })}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <LanguageToggle variant="dark" />
+
+            <p className="text-sm leading-relaxed text-plaster/75 max-w-sm">
+              {locale === "de"
+                ? "Fachbetrieb in zweiter Generation für nachträgliche Einblasdämmung, Kerndämmung und Dachpfannen-Verstrichsanierung im Raum Hannover und Niedersachsen."
+                : "Second-generation specialist for retrofitted blow-in insulation, cavity wall insulation, and roof-tile joint restoration across Hanover and Lower Saxony."}
+            </p>
+
+            <div className="space-y-2.5 text-sm text-plaster/85">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-moss-light" aria-hidden="true" />
+                <span>
+                  {BUSINESS.address.street}
+                  <br />
+                  {BUSINESS.address.postalCode} {BUSINESS.address.city} {BUSINESS.address.district}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-moss-light" aria-hidden="true" />
+                <a
+                  href={BUSINESS.contact.phoneHref}
+                  className="hover:text-moss-light transition-colors tabular-nums"
+                >
+                  {BUSINESS.contact.phoneDisplay}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-moss-light" aria-hidden="true" />
+                <a
+                  href={BUSINESS.contact.emailHref}
+                  className="hover:text-moss-light transition-colors"
+                >
+                  {BUSINESS.contact.email}
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <h2 className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-oak mb-5">
-              {t({ de: "Leistungen", en: "Services" })}
+          {/* Services Column */}
+          <div className="lg:col-span-3">
+            <h2 className="font-serif text-lg font-medium text-plaster mb-4">
+              {locale === "de" ? "Dämmverfahren" : "Insulation Services"}
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ivory/75">
+            <ul className="space-y-2.5 text-sm text-plaster/75">
               {SERVICES.map((service) => (
-                <li key={service.slug}>
+                <li key={service.id}>
                   <Link
-                    href={`/leistungen/${service.slug}`}
-                    className="hover:text-ivory transition-colors"
+                    href={routePath(service.routeKey, locale)}
+                    className="hover:text-plaster transition-colors"
                   >
-                    {t(service.name)}
+                    {pick(service.shortTitle, locale)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={routePath("materials", locale)}
+                  className="hover:text-plaster transition-colors"
+                >
+                  {locale === "de" ? "Dämmstoffe im Überblick" : "Insulation Materials"}
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-oak mb-5">
-              {t({ de: "Kontakt", en: "Contact" })}
+          {/* Company & Info Column */}
+          <div className="lg:col-span-2">
+            <h2 className="font-serif text-lg font-medium text-plaster mb-4">
+              {locale === "de" ? "Unternehmen" : "Company"}
             </h2>
-            <address className="not-italic space-y-3 text-sm text-ivory/80">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-oak shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="text-ivory font-medium">{BUSINESS.name}</p>
-                  <p>{BUSINESS.street}</p>
-                  <p>
-                    {BUSINESS.postalCode} {BUSINESS.city}
-                  </p>
-                </div>
-              </div>
-              <div>
-                <a
-                  href={BUSINESS.phoneHref}
-                  className="inline-flex items-center gap-2.5 tabular-nums hover:text-oak transition-colors"
-                >
-                  <Phone className="h-4 w-4 text-oak shrink-0" aria-hidden="true" />
-                  <span>{BUSINESS.phoneDisplay}</span>
-                </a>
-              </div>
-              <div>
-                <a
-                  href={BUSINESS.googleProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs text-ivory/75 hover:text-oak transition-colors"
-                >
-                  <Star className="h-3.5 w-3.5 fill-oak text-oak" aria-hidden="true" />
-                  <span>
-                    {BUSINESS.googleRating} / 5 ({BUSINESS.googleReviewCount}{" "}
-                    {locale === "de" ? "Google-Bewertungen" : "Google reviews"})
-                  </span>
-                </a>
-              </div>
-            </address>
+            <ul className="space-y-2.5 text-sm text-plaster/75">
+              <li>
+                <Link href={routePath("blowIn", locale)} className="hover:text-plaster transition-colors">
+                  {locale === "de" ? "Einblasdämmung" : "Blow-In Method"}
+                </Link>
+              </li>
+              <li>
+                <Link href={routePath("about", locale)} className="hover:text-plaster transition-colors">
+                  {locale === "de" ? "Über uns & Ausstellung" : "About & Showroom"}
+                </Link>
+              </li>
+              <li>
+                <Link href={routePath("references", locale)} className="hover:text-plaster transition-colors">
+                  {locale === "de" ? "Referenzen & Stimmen" : "References & Reviews"}
+                </Link>
+              </li>
+              <li>
+                <Link href={routePath("faq", locale)} className="hover:text-plaster transition-colors">
+                  {locale === "de" ? "FAQ & Förderung" : "FAQ & Funding"}
+                </Link>
+              </li>
+              <li>
+                <Link href={routePath("contact", locale)} className="hover:text-plaster transition-colors">
+                  {locale === "de" ? "Kontakt" : "Contact"}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Regional Coverage & CTA Column */}
+          <div className="lg:col-span-3 space-y-5">
+            <h2 className="font-serif text-lg font-medium text-plaster">
+              {locale === "de" ? "Einsatzgebiet" : "Service Area"}
+            </h2>
+            <p className="text-sm leading-relaxed text-plaster/75">
+              {locale === "de"
+                ? `Ab unserem Standort in Lehrte / Ahlten betreuen wir Eigentümer im Umkreis von ${BUSINESS.serviceRadius.de.toLowerCase()} — unter anderem in:`
+                : `From our base in Lehrte / Ahlten, we serve homeowners within ${BUSINESS.serviceRadius.en.toLowerCase()} — including:`}
+            </p>
+            <p className="text-xs leading-relaxed text-plaster/65">
+              {BUSINESS.serviceHubs.join(" · ")}
+            </p>
+            <Link
+              href={routePath("quote", locale)}
+              className="inline-flex items-center gap-2 border border-plaster/30 bg-pine px-4 py-2.5 text-sm font-medium text-plaster transition-colors hover:bg-moss hover:border-moss"
+            >
+              {locale === "de" ? "Kostenloses Angebot anfordern" : "Request a Free Quote"}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ivory/55">
-          <p>
-            © {new Date().getFullYear()} {BUSINESS.name} — {BUSINESS.district}
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href="/ueber-uns" className="hover:text-ivory transition-colors">
-              {t({ de: "Über uns", en: "About" })}
+        {/* Bottom Legal Bar */}
+        <div className="mt-14 flex flex-col gap-4 border-t border-plaster/15 pt-8 sm:flex-row sm:items-center sm:justify-between text-xs text-plaster/65">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>© {new Date().getFullYear()} {BUSINESS.legalName}</span>
+            <span className="font-mono text-[11px]">{BUSINESS.legal.registerCourt} · {BUSINESS.legal.registerNumber}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href={routePath("imprint", locale)} className="hover:text-plaster transition-colors">
+              {locale === "de" ? "Impressum" : "Imprint"}
             </Link>
-            <Link href="/galerie" className="hover:text-ivory transition-colors">
-              {t({ de: "Galerie", en: "Gallery" })}
+            <Link href={routePath("privacy", locale)} className="hover:text-plaster transition-colors">
+              {locale === "de" ? "Datenschutz" : "Privacy Policy"}
             </Link>
-            <Link href="/impressum" className="hover:text-ivory transition-colors">
-              {t({ de: "Impressum", en: "Imprint" })}
-            </Link>
-            <Link href="/datenschutz" className="hover:text-ivory transition-colors">
-              {t({ de: "Datenschutz", en: "Privacy Policy" })}
-            </Link>
+            <LanguageToggle locale={locale} inverted />
           </div>
         </div>
       </div>

@@ -1,53 +1,48 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Dagal Dachdeckerei — North German Slate, Kiln Clay & Zinc Architecture */
-  --color-charcoal: #15181c;
-  --color-charcoal-deep: #0d0f12;
-  --color-oak: #b84a2c;
-  --color-oak-dark: #93381f;
-  --color-ivory: #f2f0ec;
-  --color-ivory-warm: #e4e2dc;
-  --color-sage: #69727b;
-  --color-sage-light: #d2d6db;
+  /* DEIKE & SOHN GmbH — North German Architectural Calm & Thermal Craft */
+  --color-pine: #132a22;
+  --color-pine-deep: #0c1c16;
+  --color-pine-soft: #1d3c31;
+  --color-plaster: #f5f3ee;
+  --color-stone: #eae6dc;
+  --color-stone-deep: #dcd6c8;
+  --color-ink: #1a211e;
+  --color-muted: #4f5d56;
+  --color-moss: #4e733b;
+  --color-moss-dark: #3b592c;
+  --color-moss-light: #e5ede0;
+  --color-clinker: #a34e2e;
+  --color-clinker-dark: #823c22;
+  --color-rule: #d7d2c6;
   --color-white: #ffffff;
 
   /* Typography */
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
-
-  /* Marquee Animation */
-  --animate-marquee: marquee 38s linear infinite;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap, 2.5rem)));
-  }
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  background-color: #f2f0ec;
-  color: #15181c;
+  background-color: #f5f3ee;
+  color: #1a211e;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: #f2f0ec;
-  color: #15181c;
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  background-color: #f5f3ee;
+  color: #1a211e;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   overflow-x: clip;
-  caret-color: #b84a2c;
+  caret-color: #4e733b;
 }
 
 ::selection {
-  background-color: #b84a2c;
-  color: #ffffff;
+  background-color: #132a22;
+  color: #f5f3ee;
 }
 
 ::-webkit-scrollbar {
@@ -55,20 +50,19 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #e4e2dc;
+  background: #eae6dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #69727b;
-  border-radius: 0px;
+  background: #4f5d56;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #15181c;
+  background: #132a22;
 }
 
 :focus-visible {
-  outline: 2px solid #b84a2c;
+  outline: 2px solid #4e733b;
   outline-offset: 3px;
 }
 
@@ -76,7 +70,7 @@ h1,
 h2,
 h3,
 .font-editorial {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-fraunces), Georgia, serif;
   text-wrap: balance;
 }
 
@@ -84,20 +78,20 @@ h3,
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural slate-and-zinc drafting grid on dark surfaces */
+/* Subtle architectural technical blueprint grid for deep pine sections */
 .surface-architectural {
-  background-color: #15181c;
+  background-color: #132a22;
   background-image: linear-gradient(
       to right,
-      rgba(242, 240, 236, 0.045) 1px,
+      rgba(245, 243, 238, 0.045) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(242, 240, 236, 0.045) 1px,
+      rgba(245, 243, 238, 0.045) 1px,
       transparent 1px
     );
-  background-size: 52px 52px;
+  background-size: 56px 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {

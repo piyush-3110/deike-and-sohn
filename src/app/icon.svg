@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#15181C" />
-  <path d="M12 34 L32 16 L52 34" fill="none" stroke="#B84A2C" stroke-width="3" stroke-linecap="square" />
-  <text x="32" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#F2F0EC">D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#132A22"/>
+  <!-- Architectural gable & dual-layer insulation cross-section emblem -->
+  <path d="M12 31L32 14L52 31" stroke="#F5F3EE" stroke-width="3.5" stroke-linecap="square"/>
+  <path d="M19 31V50H45V31" stroke="#F5F3EE" stroke-width="3" stroke-linecap="square"/>
+  <rect x="26" y="34" width="12" height="16" fill="#4E733B"/>
+  <path d="M22 28L32 19.5L42 28" stroke="#A34E2E" stroke-width="2.5" stroke-linecap="square"/>
 </svg>

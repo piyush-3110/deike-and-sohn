@@ -25,11 +25,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.websiteUrl),
   title: {
-    default: "Fliesenleger Bremen | Klevis Shehu Fliesenfachbetrieb — 5,0 ★ auf Google",
+    default: "Dachdecker Bremen | Dagal Dachdeckerei — Erfahrung seit 1993 · 5,0 ★",
     template: "%s",
   },
   description:
-    "Klevis Shehu Fliesenfachbetrieb in Bremen-Burglesum: Fliesenarbeiten, Badsanierung, Naturstein, Bodenarbeiten, Estrich, Fugenarbeiten und Fußbodenheizung. 5,0 Sterne bei 25 Google-Bewertungen.",
+    "Dagal Dachdeckerei in Bremen (Woltmershausen / Rablinghausen): Steildach, Dachreparatur, Flachdach, Dachdämmung, Trockenbau sowie Pflaster- & Zaunarbeiten. Seit 1993 · 5,0 Sterne aus 55 Google-Bewertungen.",
   alternates: {
     canonical: "/",
     languages: {
@@ -43,15 +43,15 @@ export const metadata: Metadata = {
     alternateLocale: "en_GB",
     url: BUSINESS.websiteUrl,
     siteName: BUSINESS.name,
-    title: "Klevis Shehu Fliesenfachbetrieb — Fliesenleger in Bremen",
+    title: "Dagal Dachdeckerei — Dachdecker in Bremen seit 1993",
     description:
-      "Fachgerechte Fliesen-, Naturstein-, Bad-, Estrich- und Fugenarbeiten in Bremen-Burglesum und Umgebung.",
+      "Fachgerechte Dachdeckerei, Dachreparaturen, Flachdachabdichtung, Dachdämmung und Trockenbau in Bremen.",
     images: [
       {
-        url: "/images/klevis/hero-tile-architecture.jpg",
+        url: "/images/dagal/hero-roof-architecture.jpg",
         width: 1600,
         height: 900,
-        alt: "Klevis Shehu Fliesenfachbetrieb — Architektonische Fliesen- und Natursteinarbeiten in Bremen",
+        alt: "Dagal Dachdeckerei Bremen — Architektonisches Steildach mit Titanzink-Gauben",
       },
     ],
   },

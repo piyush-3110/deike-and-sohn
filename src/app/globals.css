@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Klevis Shehu Fliesenfachbetrieb — Travertine, Basalt Slate & Brushed Bronze */
-  --color-charcoal: #1d2124;
-  --color-charcoal-deep: #141719;
-  --color-oak: #9c6b4b;
-  --color-oak-dark: #7e5338;
-  --color-ivory: #f4f2ee;
-  --color-ivory-warm: #e7e3dc;
-  --color-sage: #767e85;
-  --color-sage-light: #d6dadf;
+  /* Dagal Dachdeckerei — North German Slate, Kiln Clay & Zinc Architecture */
+  --color-charcoal: #15181c;
+  --color-charcoal-deep: #0d0f12;
+  --color-oak: #b84a2c;
+  --color-oak-dark: #93381f;
+  --color-ivory: #f2f0ec;
+  --color-ivory-warm: #e4e2dc;
+  --color-sage: #69727b;
+  --color-sage-light: #d2d6db;
   --color-white: #ffffff;
 
   /* Typography */
@@ -30,24 +30,23 @@
 }
 
 html {
-  background-color: #f4f2ee;
-  color: #1d2124;
+  background-color: #f2f0ec;
+  color: #15181c;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: #f4f2ee;
-  color: #1d2124;
+  background-color: #f2f0ec;
+  color: #15181c;
   font-family: var(--font-manrope), system-ui, sans-serif;
   overflow-x: clip;
-  caret-color: #9c6b4b;
+  caret-color: #b84a2c;
 }
 
-/* Browser surfaces themed from the architectural stone palette */
 ::selection {
-  background-color: #9c6b4b;
+  background-color: #b84a2c;
   color: #ffffff;
 }
 
@@ -56,20 +55,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #e7e3dc;
+  background: #e4e2dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #767e85;
+  background: #69727b;
   border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1d2124;
+  background: #15181c;
 }
 
 :focus-visible {
-  outline: 2px solid #9c6b4b;
+  outline: 2px solid #b84a2c;
   outline-offset: 3px;
 }
 
@@ -85,20 +84,20 @@ h3,
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural mineral grid texture for dark basalt surfaces */
+/* Architectural slate-and-zinc drafting grid on dark surfaces */
 .surface-architectural {
-  background-color: #1d2124;
+  background-color: #15181c;
   background-image: linear-gradient(
       to right,
-      rgba(244, 242, 238, 0.04) 1px,
+      rgba(242, 240, 236, 0.045) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(244, 242, 238, 0.04) 1px,
+      rgba(242, 240, 236, 0.045) 1px,
       transparent 1px
     );
-  background-size: 48px 48px;
+  background-size: 52px 52px;
 }
 
 @media (prefers-reduced-motion: reduce) {

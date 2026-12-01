@@ -21,8 +21,8 @@ export function Footer() {
               </p>
               <p className="mt-2 text-sm text-ivory/70 max-w-md leading-relaxed">
                 {t({
-                  de: "Ihr Fliesenfachbetrieb in Bremen-Burglesum für präzise Fliesen-, Naturstein-, Bad-, Estrich- und Fugenarbeiten.",
-                  en: "Your specialist tile contractor in Bremen-Burglesum for precision tiling, natural stone, bathrooms, screed, and grouting.",
+                  de: "Langjährige Erfahrung seit 1993 — Ihr verlässlicher Dachdeckerbetrieb in Bremen für Steildach, Dachreparatur, Flachdach, Dämmung, Trockenbau sowie Pflaster- und Zaunarbeiten.",
+                  en: "Trusted craftsmanship since 1993 — your dependable roofing contractor in Bremen for pitched roofs, repairs, flat roofs, insulation, drywall, and paving.",
                 })}
               </p>
             </div>
@@ -38,7 +38,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Services Column */}
           <div className="lg:col-span-4">
             <h2 className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-oak mb-5">
               {t({ de: "Leistungen", en: "Services" })}
@@ -57,7 +56,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Column */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-oak mb-5">
               {t({ de: "Kontakt", en: "Contact" })}
@@ -66,7 +64,7 @@ export function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-oak shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="text-ivory font-medium">{BUSINESS.owner}</p>
+                  <p className="text-ivory font-medium">{BUSINESS.name}</p>
                   <p>{BUSINESS.street}</p>
                   <p>
                     {BUSINESS.postalCode} {BUSINESS.city}
@@ -100,7 +98,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ivory/55">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name} — {BUSINESS.district}

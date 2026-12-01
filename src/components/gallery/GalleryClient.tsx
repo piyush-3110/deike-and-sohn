@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 type CategoryFilter = "all" | GalleryItem["category"];
 
 const FILTERS: { id: CategoryFilter; label: { de: string; en: string } }[] = [
-  { id: "all", label: { de: "Alle Bereiche", en: "All Spaces" } },
-  { id: "bathroom", label: { de: "Bad & Feuchtraum", en: "Bathroom" } },
-  { id: "stone", label: { de: "Naturstein & Detail", en: "Natural Stone" } },
-  { id: "living", label: { de: "Wohnen & Boden", en: "Living & Floor" } },
+  { id: "all", label: { de: "Alle Bereiche", en: "All Areas" } },
+  { id: "pitched", label: { de: "Steildach", en: "Pitched Roof" } },
+  { id: "flat", label: { de: "Flachdach", en: "Flat Roof" } },
+  { id: "interior", label: { de: "Ausbau & Dämmung", en: "Attic & Drywall" } },
 ];
 
 export function GalleryClient() {
@@ -53,8 +53,8 @@ export function GalleryClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Materialwelten & Projektgalerie",
-                    en: "Material Studies & Project Gallery",
+                    de: "Dacharchitektur & Galerie",
+                    en: "Roof Architecture & Gallery",
                   })}
                 </h1>
               </BlurFade>
@@ -63,15 +63,15 @@ export function GalleryClient() {
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Architektonische Gestaltungsbeispiele für Bad, Naturstein und Wohnflächen. Aktuelle Baustellen- und Referenzfotos von Klevis Shehu finden Sie auch direkt im Google-Unternehmensprofil und werden nach Freigabe hier ergänzt.",
-                    en: "Architectural previews for bathrooms, natural stone, and living floors. Recent photos can also be viewed on our Google Business Profile and owner-supplied project photography will be published here upon approval.",
+                    de: "Architektonische Materialstudien für Steildach, Flachdach und Dachausbau. Aktuelle Baustellenfotos finden Sie im Google-Profil von Dagal Dachdeckerei; freigegebene Projektfotos werden direkt hier ergänzt.",
+                    en: "Architectural material studies for pitched roofs, flat roofs, and attic conversions. View public photos on the Dagal Dachdeckerei Google profile; owner-licensed photos will be published here upon approval.",
                   })}
                 </p>
                 <a
                   href={BUSINESS.googleProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-oak-dark hover:text-charcoal transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-oak hover:text-charcoal transition-colors"
                 >
                   <span>{t({ de: "Fotos auf Google ansehen", en: "View Photos on Google" })}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -111,8 +111,7 @@ export function GalleryClient() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
             {visibleItems.map((item, idx) => {
-              const span =
-                idx % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5";
+              const span = idx % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5";
               return (
                 <figure key={item.id} className={`${span} group`}>
                   <button
@@ -131,14 +130,12 @@ export function GalleryClient() {
                     </div>
                     <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-charcoal/12 pt-3">
                       <div>
-                        <span className="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-oak-dark transition-colors">
+                        <span className="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-oak transition-colors">
                           {t(item.title)}
                         </span>
-                        <p className="mt-1 text-xs text-charcoal/65">
-                          {t(item.caption)}
-                        </p>
+                        <p className="mt-1 text-xs text-charcoal/65">{t(item.caption)}</p>
                       </div>
-                      <span className="text-[11px] uppercase tracking-[0.12em] text-oak-dark shrink-0">
+                      <span className="text-[11px] uppercase tracking-[0.12em] text-oak shrink-0">
                         {t(item.categoryLabel)}
                       </span>
                     </figcaption>
@@ -151,13 +148,13 @@ export function GalleryClient() {
           <div className="mt-16 pt-12 border-t border-charcoal/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <p className="font-serif text-2xl sm:text-3xl text-charcoal">
               {t({
-                de: "Möchten Sie Ihr Bad oder Ihre Böden neu gestalten?",
-                en: "Looking to renovate your bathroom or tiled floors?",
+                de: "Planen Sie eine Dachsanierung oder Reparatur in Bremen?",
+                en: "Planning a roof renovation or repair in Bremen?",
               })}
             </p>
             <Link
               href="/angebot"
-              className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors"
+              className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak transition-colors"
             >
               <span>{t({ de: "Angebot anfordern", en: "Request a Quote" })}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

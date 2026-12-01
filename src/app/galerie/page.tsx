@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
 
 export const metadata: Metadata = {
-  title: "Galerie & Materialwelten | Klevis Shehu Fliesenfachbetrieb Bremen",
+  title: "Galerie & Dacharchitektur | Dagal Dachdeckerei Bremen",
   description:
-    "Materialwelten und Gestaltungsbeispiele für Fliesen, Naturstein, Badsanierung und Feinsteinzeug von Klevis Shehu Fliesenfachbetrieb in Bremen.",
+    "Dacharchitektur und Materialstudien für Steildach, Flachdach, Dämmung und Dachausbau von Dagal Dachdeckerei in Bremen.",
   alternates: { canonical: "/galerie" },
 };
 

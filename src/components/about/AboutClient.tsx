@@ -22,8 +22,8 @@ export function AboutClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Handwerkliche Präzision für Fliesen & Naturstein in Bremen",
-                    en: "Master Craftsmanship for Tile & Natural Stone in Bremen",
+                    de: "Dagal Dachdeckerei — Langjährige Erfahrung seit 1993",
+                    en: "Dagal Dachdeckerei — Roofing Craftsmanship Since 1993",
                   })}
                 </h1>
               </BlurFade>
@@ -32,8 +32,8 @@ export function AboutClient() {
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Der Klevis Shehu Fliesenfachbetrieb mit Sitz in Bremen-Burglesum (Swinemünder Str. 6a) steht für akkurate Fliesen-, Platten- und Mosaiklegung, ehrliche Beratung und verlässliche Ausführung.",
-                    en: "Based in Bremen-Burglesum (Swinemünder Str. 6a), Klevis Shehu Fliesenfachbetrieb stands for accurate tile, slab, and mosaic installation, honest consultation, and dependable execution.",
+                    de: "Mit Sitz in Bremen (Woltmershauser Str. 560, 28197 Bremen) steht Dagal Dachdeckerei für Zuverlässigkeit, zügige Schadensbehebung und handwerkliche Sorgfalt auf Steil- und Flachdächern.",
+                    en: "Based in Bremen (Woltmershauser Str. 560, 28197 Bremen), Dagal Dachdeckerei stands for reliability, prompt repair response, and disciplined craftsmanship across pitched and flat roofs.",
                   })}
                 </p>
               </BlurFade>
@@ -47,10 +47,10 @@ export function AboutClient() {
           <div className="lg:col-span-6 space-y-6">
             <GsapImageReveal className="relative aspect-[4/3] w-full bg-ivory-warm">
               <Image
-                src="/images/klevis/craft-stone-detail.jpg"
+                src="/images/dagal/craft-clay-tiles.jpg"
                 alt={t({
-                  de: "Präzise verlegte Naturstein- und Travertinfliesen",
-                  en: "Precision-laid natural travertine and basalt tiles",
+                  de: "Gebrannte Tonziegel und präzise Titanzink-Kehlverwahrung",
+                  en: "Kiln-fired clay roof tiles and crisp titanium-zinc flashing",
                 })}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -59,10 +59,10 @@ export function AboutClient() {
             </GsapImageReveal>
             <GsapImageReveal className="relative aspect-[16/10] w-full bg-ivory-warm">
               <Image
-                src="/images/klevis/living-porcelain-floor.jpg"
+                src="/images/dagal/flat-roof-zinc.jpg"
                 alt={t({
-                  de: "Großformatige Feinsteinzeugfliesen im Wohn- und Küchenbereich",
-                  en: "Large-format porcelain tiles in a modern living and kitchen space",
+                  de: "Abgedichtetes Flachdach mit umlaufender Metall-Attika",
+                  en: "Waterproofed flat roof with titanium-zinc parapet coping",
                 })}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -74,24 +74,24 @@ export function AboutClient() {
           <div className="lg:col-span-6 space-y-10">
             <div className="space-y-4">
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {t({ de: "Direkter Ansprechpartner vor Ort", en: "Your Direct Contact on Site" })}
+                {t({ de: "Erfahrung seit über drei Jahrzehnten", en: "Over Three Decades on Bremen Rooftops" })}
               </h2>
               <p className="text-base leading-[1.75] text-charcoal/80">
                 {t({
-                  de: "Von der ersten Begehung über die Auswahl geeigneter Verlegesysteme bis zur fertigen Fuge steht Ihnen Klevis Shehu persönlich zur Seite. So bleiben Absprachen klar und jedes Detail am Bau wird sorgfältig umgesetzt.",
-                  en: "From the initial site walkthrough and adhesive specification right through to the final grout line, Klevis Shehu is your direct personal contact — keeping communication clear and execution consistent.",
+                  de: "Seit 1993 begleiten wir Eigentümer in Bremen bei Dachreparaturen, Sanierungen, Flachdachabdichtungen, Dachdämmungen sowie ergänzenden Trockenbau-, Pflaster- und Zaunarbeiten.",
+                  en: "Since 1993 we have supported Bremen property owners with roof repairs, full renewals, flat roof waterproofing, thermal insulation, and complementary drywall, paving, and fencing.",
                 })}
               </p>
             </div>
 
             <div className="space-y-4 pt-8 border-t border-charcoal/12">
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {t({ de: "Ganzheitlicher Blick auf den Untergrund", en: "A Complete View of the Substrate" })}
+                {t({ de: "Direkt, sauber & verlässlich", en: "Direct, Tidy & Dependable" })}
               </h2>
               <p className="text-base leading-[1.75] text-charcoal/80">
                 {t({
-                  de: "Gute Fliesenarbeit beginnt weit vor der ersten Fliese: Wir betrachten Estrich, Ebenheit, Abdichtung im Feuchtraum und Fußbodenheizung als ein zusammenhängendes System für dauerhafte Qualität.",
-                  en: "Lasting tilework starts well before the first slab is set: we treat screed, flatness, wet-room waterproofing, and underfloor heating as one unified architectural system.",
+                  de: "Ob akuter Sturmschaden oder langfristig geplante Dachsanierung: Uns sind klare Absprachen, schnelle Reaktionszeiten und ein ordentlich hinterlassenes Grundstück ebenso wichtig wie die technische Dichtheit des Daches.",
+                  en: "Whether an urgent storm leak or a planned roof renovation: clear communication, swift turnaround, and a clean jobsite matter just as much to us as watertight craftsmanship.",
                 })}
               </p>
             </div>
@@ -99,7 +99,7 @@ export function AboutClient() {
             <div className="pt-4 flex flex-wrap gap-3.5">
               <Link
                 href="/angebot"
-                className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors"
+                className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak transition-colors"
               >
                 <span>{t({ de: "Projekt anfragen", en: "Enquire About a Project" })}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -108,7 +108,7 @@ export function AboutClient() {
                 href={BUSINESS.phoneHref}
                 className="inline-flex items-center gap-2 border border-charcoal/25 px-6 py-3.5 text-sm font-medium tabular-nums text-charcoal hover:border-charcoal transition-colors"
               >
-                <Phone className="h-4 w-4 text-oak-dark" />
+                <Phone className="h-4 w-4 text-oak" />
                 <span>{BUSINESS.phoneDisplay}</span>
               </a>
             </div>

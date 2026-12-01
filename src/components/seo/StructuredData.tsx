@@ -4,10 +4,11 @@ import { BUSINESS, SERVICES } from "@/lib/business";
 export function LocalBusinessJsonLd() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "RoofingContractor",
     name: BUSINESS.name,
     url: BUSINESS.websiteUrl,
-    telephone: "+4917664850008",
+    telephone: "+491725140162",
+    foundingDate: "1993",
     founder: {
       "@type": "Person",
       name: BUSINESS.owner,
@@ -38,7 +39,7 @@ export function LocalBusinessJsonLd() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Fliesen-, Naturstein-, Bad-, Estrich- & Fugenarbeiten",
+      name: "Dachdeckerei, Dachreparatur, Flachdach, Dämmung & Trockenbau",
       itemListElement: SERVICES.map((s) => ({
         "@type": "Offer",
         itemOffered: {

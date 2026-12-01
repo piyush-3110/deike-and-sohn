@@ -22,8 +22,8 @@ export function QuotePageShell() {
             </h1>
             <p className="text-base leading-[1.75] text-charcoal/80">
               {t({
-                de: "In wenigen Schritten schildern Sie uns Ihr Fliesen- oder Badprojekt. So können wir Ihren Vor-Ort-Termin in Bremen optimal vorbereiten.",
-                en: "Describe your tiling or bathroom project in a few clear steps so we can prepare effectively for your on-site visit in Bremen.",
+                de: "In wenigen Schritten schildern Sie uns Ihr Dachprojekt oder einen Schaden. So können wir Ihren Vor-Ort-Termin in Bremen optimal vorbereiten.",
+                en: "Share your roofing project or repair details in a few concise steps so we can prepare for your on-site inspection in Bremen.",
               })}
             </p>
 
@@ -33,13 +33,13 @@ export function QuotePageShell() {
               </p>
               <a
                 href={BUSINESS.phoneHref}
-                className="flex items-center gap-2.5 tabular-nums hover:text-oak-dark transition-colors"
+                className="flex items-center gap-2.5 tabular-nums hover:text-oak transition-colors"
               >
-                <Phone className="h-4 w-4 text-oak-dark" />
+                <Phone className="h-4 w-4 text-oak" />
                 <span>{BUSINESS.phoneDisplay}</span>
               </a>
               <p className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-oak-dark shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-oak shrink-0 mt-0.5" />
                 <span>
                   {BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}
                 </span>
@@ -48,7 +48,7 @@ export function QuotePageShell() {
                 href={BUSINESS.googleProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs text-charcoal/75 hover:text-oak-dark pt-1"
+                className="inline-flex items-center gap-2 text-xs text-charcoal/75 hover:text-oak pt-1"
               >
                 <Star className="h-3.5 w-3.5 fill-oak text-oak" />
                 <span className="tabular-nums">

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { QuotePageShell } from "@/components/quote/QuotePageShell";
 
 export const metadata: Metadata = {
-  title: "Angebot anfordern | Klevis Shehu Fliesenfachbetrieb Bremen",
+  title: "Angebot anfordern | Dagal Dachdeckerei Bremen",
   description:
-    "Fordern Sie Ihr unverbindliches Angebot für Fliesenarbeiten, Badsanierung, Naturstein, Bodenarbeiten, Estrich oder Fugenarbeiten in Bremen an.",
+    "Fordern Sie Ihr unverbindliches Angebot für Dachdeckerei, Dachreparatur, Flachdach, Dachdämmung oder Trockenbau in Bremen an.",
   alternates: { canonical: "/angebot" },
 };
 

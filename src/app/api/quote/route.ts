@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       deliveryConfigured,
-      referenceId: `KS-${Date.now().toString(36).toUpperCase()}`,
+      referenceId: `DD-${Date.now().toString(36).toUpperCase()}`,
     });
   } catch {
     return NextResponse.json(

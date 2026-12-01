@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ServicesOverviewClient } from "@/components/services/ServicesOverviewClient";
 
 export const metadata: Metadata = {
-  title: "Leistungen | Fliesen-, Naturstein-, Bad- & Estricharbeiten in Bremen",
+  title: "Leistungen | Dachdeckerei, Dachreparatur, Flachdach & Trockenbau Bremen",
   description:
-    "Alle Leistungen von Klevis Shehu Fliesenfachbetrieb in Bremen: Fliesenarbeiten, Badsanierung, Natursteinarbeiten, Bodenarbeiten, Estricharbeiten, Fugenarbeiten und Fußbodenheizung.",
+    "Alle Leistungen von Dagal Dachdeckerei in Bremen seit 1993: Steildach, Dachreparatur, Flachdachabdichtung, Dachdämmung, Trockenbau sowie Pflaster- & Zaunarbeiten.",
   alternates: { canonical: "/leistungen" },
 };
 

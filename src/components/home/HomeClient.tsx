@@ -9,36 +9,37 @@ import { useLanguage } from "@/lib/i18n/context";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { Marquee } from "@/components/motion/Marquee";
 import { GsapImageReveal } from "@/components/motion/GsapReveal";
+import { ExplodedRoofSection } from "@/components/roof3d/ExplodedRoofSection";
 import { GoogleReviewsSection } from "@/components/reviews/GoogleReviewsSection";
 import { cn } from "@/lib/utils";
 
 const STRENGTHS = [
   {
-    title: { de: "Präzises Fugenbild & saubere Kanten", en: "Precision Grouting & Crisp Edges" },
+    title: { de: "Langjährige Erfahrung seit 1993", en: "Proven Experience Since 1993" },
     body: {
-      de: "Ob Großformatfliese, Naturstein oder Mosaik — wir legen Wert auf ruhige Linienführung, exakte Schnitte und fachgerechte Abdichtung.",
-      en: "Whether large-format porcelain, natural stone, or mosaic — we focus on calm joint symmetry, exact cuts, and dependable waterproofing.",
+      de: "Über drei Jahrzehnte handwerkliche Praxis auf Bremer Dächern — vom klassischen Steildach bis zur anspruchsvollen Flachdachabdichtung.",
+      en: "Over three decades of hands-on practice across Bremen rooftops — from pitched clay-tile roofs to durable flat-roof waterproofing.",
     },
   },
   {
-    title: { de: "Persönliche Beratung vor Ort", en: "Personal On-Site Consultation" },
+    title: { de: "Schnelle Hilfe bei Dach- & Sturmschäden", en: "Prompt Response for Storm & Roof Damage" },
     body: {
-      de: "Klevis Shehu bespricht Ihr Vorhaben direkt mit Ihnen in Bremen, prüft den Untergrund und empfiehlt die technisch passende Lösung.",
-      en: "Klevis Shehu reviews your project directly with you in Bremen, inspects the substrate, and recommends the right technical solution.",
+      de: "Bei Undichtigkeiten und Unwetterschäden zählt zügiges, fachmännisches Handeln. Direkter Kontakt ohne Umwege unter +49 172 5140162.",
+      en: "When leaks or storm damage occur, swift specialist intervention protects your building. Direct contact without detours on +49 172 5140162.",
     },
   },
   {
-    title: { de: "Untergrund & Belag aus einer Hand", en: "Subfloor & Tile from One Specialist" },
+    title: { de: "Saubere Ausführung & Termintreue", en: "Clean Craftsmanship & Reliability" },
     body: {
-      de: "Von Estricharbeiten und Fußbodenheizungs-Vorbereitung über die Verlegung bis zu sauberen Silikonfugen greift jeder Arbeitsschritt sauber ineinander.",
-      en: "From screed preparation and underfloor heating readiness to precision tiling and silicone sealing, every stage fits seamlessly.",
+      de: "Akkurate Detailarbeit an First, Kehlen, Gauben und Rinnen sowie eine ordentliche Baustellenübergabe.",
+      en: "Disciplined detailing at ridges, valleys, dormers, and gutters alongside a tidy, dependable handover.",
     },
   },
   {
-    title: { de: "5,0 Sterne bei 25 Google-Bewertungen", en: "Rated 5.0 Stars Across 25 Google Reviews" },
+    title: { de: "5,0 Sterne aus 55 Google-Bewertungen", en: "Rated 5.0 Stars Across 55 Google Reviews" },
     body: {
-      de: "Verlässliche Terminabsprachen, eine ordentliche Baustelle und transparente Angebote spiegeln sich in der konstant positiven Resonanz unserer Kunden wider.",
-      en: "Dependable scheduling, tidy jobsites, and transparent quotations are reflected in our consistently positive client feedback on Google.",
+      de: "Hohe Arbeitsqualität, zügige Ausführung und ein freundliches, kompetentes Team spiegeln sich in 55 öffentlichen Bewertungen wider.",
+      en: "High workmanship standards, responsive execution, and a knowledgeable team are reflected across 55 public Google reviews.",
     },
   },
 ];
@@ -46,34 +47,34 @@ const STRENGTHS = [
 const PROPOSED_PROCESS = [
   {
     step: "01",
-    title: { de: "Projektanfrage", en: "Project Enquiry" },
+    title: { de: "Direkte Kontaktaufnahme", en: "Direct Enquiry" },
     body: {
-      de: "Rufen Sie direkt an oder senden Sie die Eckdaten Ihres Vorhabens über unser Anfrageformular.",
-      en: "Call directly or send your project details through our structured quotation form.",
+      de: "Schildern Sie uns Ihr Dachprojekt oder einen Schaden telefonisch oder über unser strukturiertes Anfrageformular.",
+      en: "Share your roofing project or repair need by phone or via our structured quotation form.",
     },
   },
   {
     step: "02",
-    title: { de: "Vor-Ort-Besichtigung & Aufmaß", en: "On-Site Inspection & Measuring" },
+    title: { de: "Dachbegehung & Bestandsaufnahme", en: "Roof Inspection & Assessment" },
     body: {
-      de: "Wir begutachten den Untergrund, besprechen Fliesenformate sowie Abdichtungsdetails und nehmen exakt Maß.",
-      en: "We inspect the substrate, discuss tile formats and waterproofing requirements, and take exact measurements.",
+      de: "Wir prüfen Eindeckung, Unterkonstruktion, Abdichtung und Anschlüsse direkt vor Ort in Bremen.",
+      en: "We inspect roof tiles, timber framing, membranes, and flashings directly on site in Bremen.",
     },
   },
   {
     step: "03",
-    title: { de: "Nachvollziehbares Angebot", en: "Clear Quotation" },
+    title: { de: "Klares Angebot", en: "Transparent Quotation" },
     body: {
-      de: "Sie erhalten ein transparentes Angebot passend zu Ihren Räumen, Materialien und Ihrem Zeitplan.",
-      en: "You receive a transparent quotation tailored to your rooms, materials, and schedule.",
+      de: "Sie erhalten ein nachvollziehbares Angebot passend zum tatsächlichen Bedarf — ob gezielte Reparatur oder Sanierung.",
+      en: "You receive a clear quotation matched to your actual need — whether focused repair or full renewal.",
     },
   },
   {
     step: "04",
-    title: { de: "Fachgerechte Ausführung", en: "Precision Execution" },
+    title: { de: "Fachgerechte Umsetzung", en: "Precision Execution" },
     body: {
-      de: "Saubere Verlegung, akkurate Verfugung und ordentliche Übergabe Ihres fertigen Raumes.",
-      en: "Clean installation, accurate grouting, and a spotless handover of your completed interior.",
+      de: "Wetterfeste, normgerechte Ausführung und saubere Übergabe Ihres geschützten Daches.",
+      en: "Weatherproof, standards-compliant execution and a spotless handover of your protected roof.",
     },
   },
 ];
@@ -81,32 +82,32 @@ const PROPOSED_PROCESS = [
 const HOME_FAQS = [
   {
     q: {
-      de: "Welche Leistungen übernimmt der Klevis Shehu Fliesenfachbetrieb?",
-      en: "Which services does Klevis Shehu Fliesenfachbetrieb offer?",
+      de: "Welche Leistungen bietet Dagal Dachdeckerei in Bremen an?",
+      en: "Which services does Dagal Dachdeckerei provide in Bremen?",
     },
     a: {
-      de: "Wir führen Fliesen-, Platten- und Mosaikarbeiten, Badsanierungen, Natursteinarbeiten, Bodenarbeiten, Estricharbeiten, Fugenarbeiten sowie Verlegungen auf Fußbodenheizungen in Bremen und Umgebung aus.",
-      en: "We carry out wall and floor tiling, bathroom renovations, natural stone installations, floor works, screed preparation, grouting, and tiling over underfloor heating in Bremen and surrounding areas.",
+      de: "Wir führen Steildacheindeckungen, Dachreparaturen und Sturmschadenbeseitigung, Flachdachabdichtungen, Dachdämmung, Trockenbau & Dachausbau sowie Pflaster- und Zaunarbeiten aus.",
+      en: "We provide pitched roofing, roof repairs and storm damage resolution, flat roof waterproofing, roof insulation, drywall & attic conversions, as well as paving and fencing works.",
     },
   },
   {
     q: {
-      de: "Wie vereinbare ich eine Besichtigung oder ein Angebot in Bremen?",
-      en: "How do I arrange a site visit or quotation in Bremen?",
+      de: "Wie schnell kann bei einem akuten Dachschaden geholfen werden?",
+      en: "How quickly can you assist with an urgent roof leak or storm damage?",
     },
     a: {
-      de: "Am schnellsten erreichen Sie uns telefonisch unter +49 176 64850008 oder jederzeit über unser strukturiertes Angebotsformular auf dieser Website.",
-      en: "The fastest way is calling +49 176 64850008 directly or submitting your project details anytime via our structured quotation form.",
+      de: "Rufen Sie uns bei akuten Schäden bitte direkt unter +49 172 5140162 an, damit wir eine schnelle Besichtigung und Sicherung in Bremen abstimmen können.",
+      en: "For urgent leaks or storm damage, please call +49 172 5140162 directly so we can arrange a prompt inspection and protection in Bremen.",
     },
   },
   {
     q: {
-      de: "Arbeiten Sie sowohl für private Haushalte als auch für gewerbliche Objekte?",
-      en: "Do you work for both private homeowners and commercial properties?",
+      de: "Bieten Sie sowohl kleinere Reparaturen als auch komplette Dachsanierungen an?",
+      en: "Do you take on both smaller roof repairs and full roof renovations?",
     },
     a: {
-      de: "Ja — wir begleiten private Bad- und Wohnraumprojekte ebenso wie gewerbliche Flächen nach individueller Absprache.",
-      en: "Yes — we execute private bathroom and residential projects as well as commercial interiors by arrangement.",
+      de: "Ja — wir beheben sowohl einzelne undichte Stellen und beschädigte Ziegel als auch umfassende Sanierungen inklusive Dämmung und Trockenbau.",
+      en: "Yes — we resolve localized leaks and damaged tiles as well as complete roof renewals including insulation and drywall.",
     },
   },
 ];
@@ -117,16 +118,16 @@ export function HomeClient() {
 
   return (
     <div>
-      {/* 1. ARCHITECTURAL HERO */}
+      {/* 1. IMMERSIVE ARCHITECTURAL HERO */}
       <section className="relative bg-ivory pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end pb-10 sm:pb-14">
             <div className="lg:col-span-7">
               <BlurFade duration={0.65}>
-                <h1 className="font-serif text-[clamp(2.75rem,5.4vw,5.15rem)] font-normal leading-[1.03] tracking-[-0.025em] text-charcoal">
+                <h1 className="font-serif text-[clamp(2.8rem,5.6vw,5.3rem)] font-normal leading-[1.02] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Fliesen & Naturstein in höchster Präzision.",
-                    en: "Tile & natural stone laid with architectural precision.",
+                    de: "Dächer, die Generationen schützen.",
+                    en: "Roofs built to shelter generations.",
                   })}
                 </h1>
               </BlurFade>
@@ -136,8 +137,8 @@ export function HomeClient() {
               <BlurFade delay={0.12}>
                 <p className="text-base sm:text-[1.0625rem] leading-[1.7] text-charcoal/80 max-w-[54ch]">
                   {t({
-                    de: "Ihr Fliesenfachbetrieb in Bremen-Burglesum für Großformatfliesen, moderne Bäder, Naturstein, Estrich und makellose Fugen — persönlich betreut von Klevis Shehu.",
-                    en: "Your specialist tile contractor in Bremen-Burglesum for large-format porcelain, modern bathrooms, natural stone, screed, and flawless grouting — personally led by Klevis Shehu.",
+                    de: "Dagal Dachdeckerei in Bremen — langjährige Erfahrung seit 1993. Fachgerechte Steil- und Flachdächer, schnelle Dachreparaturen, Dämmung und Trockenbau aus einer verlässlichen Hand.",
+                    en: "Dagal Dachdeckerei in Bremen — trusted craftsmanship since 1993. Pitched and flat roofs, prompt roof repairs, thermal insulation, and drywall from one dependable partner.",
                   })}
                 </p>
               </BlurFade>
@@ -146,7 +147,7 @@ export function HomeClient() {
                 <div className="flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/angebot"
-                    className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tracking-[0.02em] text-ivory transition-colors hover:bg-oak-dark"
+                    className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tracking-[0.02em] text-ivory transition-colors hover:bg-oak"
                   >
                     <span>{t({ de: "Angebot anfordern", en: "Request a Quote" })}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -155,7 +156,7 @@ export function HomeClient() {
                     href={BUSINESS.phoneHref}
                     className="inline-flex items-center gap-2 border border-charcoal/30 bg-transparent px-6 py-3.5 text-sm font-medium tabular-nums tracking-[0.02em] text-charcoal transition-colors hover:border-charcoal hover:bg-ivory-warm"
                   >
-                    <Phone className="h-4 w-4 text-oak-dark" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-oak" aria-hidden="true" />
                     <span>{BUSINESS.phoneShort}</span>
                   </a>
                 </div>
@@ -163,13 +164,12 @@ export function HomeClient() {
             </div>
           </div>
 
-          {/* Large Architectural Hero Image */}
           <GsapImageReveal parallax className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-ivory-warm">
             <Image
-              src="/images/klevis/hero-tile-architecture.jpg"
+              src="/images/dagal/hero-roof-architecture.jpg"
               alt={t({
-                de: "Architektonisches Bad mit großformatigen Travertin- und Basaltfliesen — Klevis Shehu Fliesenfachbetrieb Bremen",
-                en: "Architectural spa bathroom with large-format travertine and basalt tiles — Klevis Shehu Bremen",
+                de: "Norddeutsches Steildach mit anthrazitfarbenen Dachziegeln und Titanzink-Gauben — Dagal Dachdeckerei Bremen",
+                en: "North German residence with deep anthracite pitched roof and titanium-zinc dormers — Dagal Dachdeckerei Bremen",
               })}
               fill
               priority
@@ -178,16 +178,17 @@ export function HomeClient() {
             />
           </GsapImageReveal>
 
-          {/* Architectural Meta Bar with Verified Google Rating */}
+          {/* Architectural Meta Bar */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-charcoal/12 pt-4 text-xs text-charcoal/70">
             <span>
-              {BUSINESS.name} · {BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}
+              {BUSINESS.name} · {BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city} ·{" "}
+              {locale === "de" ? "Seit 1993" : "Since 1993"}
             </span>
             <a
               href={BUSINESS.googleProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium text-charcoal hover:text-oak-dark transition-colors"
+              className="inline-flex items-center gap-2 font-medium text-charcoal hover:text-oak transition-colors"
             >
               <Star className="h-3.5 w-3.5 fill-oak text-oak" aria-hidden="true" />
               <span className="tabular-nums">
@@ -206,7 +207,7 @@ export function HomeClient() {
             <Link
               key={service.slug}
               href={`/leistungen/${service.slug}`}
-              className="inline-flex items-center gap-6 font-serif text-xl sm:text-2xl text-charcoal/80 hover:text-oak-dark transition-colors"
+              className="inline-flex items-center gap-6 font-serif text-xl sm:text-2xl text-charcoal/80 hover:text-oak transition-colors"
             >
               <span>{t(service.name)}</span>
               <span className="h-1 w-1 rounded-full bg-oak" aria-hidden="true" />
@@ -215,17 +216,17 @@ export function HomeClient() {
         </Marquee>
       </div>
 
-      {/* 3. CRAFTSMANSHIP & PRECISION SECTION */}
+      {/* 3. SINCE 1993 CRAFTSMANSHIP & MATERIAL DETAIL */}
       <section className="py-20 sm:py-28 lg:py-36 bg-ivory">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <GsapImageReveal parallax className="relative aspect-[4/3] w-full bg-ivory-warm">
                 <Image
-                  src="/images/klevis/craft-stone-detail.jpg"
+                  src="/images/dagal/craft-clay-tiles.jpg"
                   alt={t({
-                    de: "Detailaufnahme präzise geschnittener Travertin- und Basaltfliesen mit feinem Fugenbild",
-                    en: "Close-up of precision-cut travertine and basalt tiles with hairline grout joints",
+                    de: "Handwerkliche Detailaufnahme gebrannter Tonziegel an einer Titanzink-Kehle",
+                    en: "Close-up architectural detail of kiln-fired clay roof tiles meeting titanium-zinc flashing",
                   })}
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
@@ -236,14 +237,14 @@ export function HomeClient() {
 
             <div className="lg:col-span-6 order-1 lg:order-2 space-y-7">
               <BlurFade>
-                <div className="inline-flex items-baseline gap-3 border-b border-oak pb-3">
+                <div className="inline-flex items-baseline gap-4 border-b border-oak pb-3">
                   <span className="font-serif text-5xl sm:text-6xl font-normal tabular-nums text-charcoal">
-                    {BUSINESS.googleRating}
+                    1993
                   </span>
                   <span className="text-xs font-medium uppercase tracking-[0.14em] text-charcoal/70">
                     {t({
-                      de: `Sterne aus ${BUSINESS.googleReviewCount} Google-Bewertungen`,
-                      en: `Stars across ${BUSINESS.googleReviewCount} Google Reviews`,
+                      de: "Langjährige Erfahrung im Dachdeckerhandwerk",
+                      en: "Long-standing Roofing Craftsmanship in Bremen",
                     })}
                   </span>
                 </div>
@@ -252,8 +253,8 @@ export function HomeClient() {
               <BlurFade delay={0.08}>
                 <h2 className="font-serif text-[clamp(2.1rem,3.6vw,3.35rem)] font-normal leading-[1.1] tracking-[-0.02em] text-charcoal">
                   {t({
-                    de: "Saubere Ausführung, ehrliche Beratung und Handwerk, das Bestand hat.",
-                    en: "Clean workmanship, honest advice, and tile craft built to endure.",
+                    de: "Wetterfestes Handwerk für das norddeutsche Klima.",
+                    en: "Weatherproof architecture engineered for northern skies.",
                   })}
                 </h2>
               </BlurFade>
@@ -261,8 +262,8 @@ export function HomeClient() {
               <BlurFade delay={0.14}>
                 <p className="text-base leading-[1.75] text-charcoal/80 max-w-[60ch]">
                   {t({
-                    de: "Als spezialisierter Fliesen-, Platten- und Mosaikleger in Bremen-Burglesum verbinden wir technisches Fundament — von Estrich und Abdichtung bis zur Fußbodenheizung — mit einem ruhigen, maßgenauen Fugenbild in Bad, Küche und Wohnraum.",
-                    en: "As a dedicated tile, slab, and mosaic specialist in Bremen-Burglesum, we unite structural precision — from screed and waterproofing to underfloor heating — with calm, exact joint geometry in bathrooms, kitchens, and living spaces.",
+                    de: "Wind, Starkregen und rasche Temperaturwechsel fordern jedes Dach in Bremen heraus. Dagal Dachdeckerei verbindet solide Dachdecker- und Abdichtungstechnik mit direkter persönlicher Erreichbarkeit — von der schnellen Reparatur bis zur kompletten Neueindeckung.",
+                    en: "Coastal wind, heavy rain, and seasonal temperature shifts test every roof in Bremen. Dagal Dachdeckerei pairs disciplined roofing and waterproofing technique with direct personal service — from prompt repairs to full re-roofing.",
                   })}
                 </p>
               </BlurFade>
@@ -271,9 +272,9 @@ export function HomeClient() {
                 <div className="pt-2">
                   <Link
                     href="/ueber-uns"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-charcoal border-b border-charcoal pb-1 hover:text-oak-dark hover:border-oak-dark transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-charcoal border-b border-charcoal pb-1 hover:text-oak hover:border-oak transition-colors"
                   >
-                    <span>{t({ de: "Mehr über unseren Fachbetrieb", en: "More about our specialist workshop" })}</span>
+                    <span>{t({ de: "Mehr über Dagal Dachdeckerei", en: "More about Dagal Dachdeckerei" })}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -290,16 +291,16 @@ export function HomeClient() {
             <div className="lg:col-span-7">
               <h2 className="font-serif text-[clamp(2.15rem,3.8vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.02em] text-charcoal">
                 {t({
-                  de: "Unsere Leistungen in Bremen",
-                  en: "Our Specialist Services in Bremen",
+                  de: "Unsere Leistungen rund um Dach & Haus",
+                  en: "Our Roofing & Building Services in Bremen",
                 })}
               </h2>
             </div>
             <div className="lg:col-span-5 flex flex-col justify-end lg:items-end gap-4">
               <p className="text-sm sm:text-base leading-relaxed text-charcoal/75 max-w-[44ch] lg:text-right">
                 {t({
-                  de: "Alle Gewerke rund um Fliesen, Naturstein, Badabdichtung, Estrich und Fugen aus einer erfahrenen Hand.",
-                  en: "Every discipline around ceramic tile, natural stone, wet-room waterproofing, screed, and grouting from one experienced hand.",
+                  de: "Vom Steil- und Flachdach über schnelle Sturmschadenhilfe bis zu Dämmung, Trockenbau und Außenanlagen.",
+                  en: "From pitched and flat roofs to prompt storm repairs, thermal insulation, drywall, and exterior paving.",
                 })}
               </p>
             </div>
@@ -313,7 +314,7 @@ export function HomeClient() {
                 className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-6 sm:py-7 items-center transition-colors hover:bg-ivory/60 -mx-4 px-4"
               >
                 <div className="md:col-span-4">
-                  <h3 className="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-oak-dark transition-colors">
+                  <h3 className="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-oak transition-colors">
                     {t(service.name)}
                   </h3>
                 </div>
@@ -323,7 +324,7 @@ export function HomeClient() {
                   </p>
                 </div>
                 <div className="md:col-span-1 flex md:justify-end">
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-charcoal/20 text-charcoal transition-all group-hover:border-oak-dark group-hover:bg-charcoal group-hover:text-ivory">
+                  <span className="inline-flex h-9 w-9 items-center justify-center border border-charcoal/20 text-charcoal transition-all group-hover:border-oak group-hover:bg-charcoal group-hover:text-ivory">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -334,7 +335,7 @@ export function HomeClient() {
           <div className="mt-10 pt-6 flex justify-start">
             <Link
               href="/leistungen"
-              className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors"
+              className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium text-ivory hover:bg-oak transition-colors"
             >
               <span>{t({ de: "Alle Leistungen im Detail", en: "View All Services in Detail" })}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -343,27 +344,30 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. ARCHITECTURAL MATERIAL GALLERY */}
+      {/* 5. INTERACTIVE 3D EXPLODED ROOF CONSTRUCTION VIEW */}
+      <ExplodedRoofSection />
+
+      {/* 6. ARCHITECTURAL GALLERY */}
       <section className="py-20 sm:py-28 lg:py-32 bg-ivory">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div>
               <h2 className="font-serif text-[clamp(2.15rem,3.8vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.02em] text-charcoal">
                 {t({
-                  de: "Materialwelten & Gestaltungsbeispiele",
-                  en: "Material Studies & Design Inspiration",
+                  de: "Dacharchitektur & Materialstudien",
+                  en: "Roof Architecture & Material Studies",
                 })}
               </h2>
               <p className="mt-3 text-base text-charcoal/75 max-w-[58ch]">
                 {t({
-                  de: "Eindrücke typischer Einsatzbereiche in Bad, Küche und Wohnraum. Originale Projektfotos von Klevis Shehu werden nach Freigabe direkt hier ergänzt.",
-                  en: "Architectural previews across bathrooms, kitchens, and living areas. Owner-supplied project photography will be published here upon approval.",
+                  de: "Eindrücke typischer Steildach-, Flachdach- und Dachausbaulösungen. Originale Baustellenfotos von Dagal Dachdeckerei werden nach Inhaber-Freigabe ergänzt.",
+                  en: "Architectural previews across pitched roofs, flat roofs, and attic conversions. Owner-supplied project photography will be published here upon approval.",
                 })}
               </p>
             </div>
             <Link
               href="/galerie"
-              className="inline-flex items-center gap-2 text-sm font-medium text-charcoal border-b border-charcoal pb-1 hover:text-oak-dark hover:border-oak-dark transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 text-sm font-medium text-charcoal border-b border-charcoal pb-1 hover:text-oak hover:border-oak transition-colors self-start md:self-auto"
             >
               <span>{t({ de: "Galerie ansehen", en: "Explore Gallery" })}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -394,14 +398,14 @@ export function HomeClient() {
                     </GsapImageReveal>
                     <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-charcoal/12 pt-3">
                       <div>
-                        <span className="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-oak-dark transition-colors">
+                        <span className="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-oak transition-colors">
                           {t(project.title)}
                         </span>
                         <p className="mt-0.5 text-xs text-charcoal/65">
                           {t(project.caption)}
                         </p>
                       </div>
-                      <span className="text-[11px] uppercase tracking-[0.12em] text-oak-dark shrink-0">
+                      <span className="text-[11px] uppercase tracking-[0.12em] text-oak shrink-0">
                         {t(project.categoryLabel)}
                       </span>
                     </figcaption>
@@ -413,18 +417,18 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 6. GOOGLE REVIEWS SECTION */}
+      {/* 7. VERIFIED GOOGLE REVIEWS */}
       <GoogleReviewsSection />
 
-      {/* 7. WHY KLEVIS SHEHU & PROPOSED WORKFLOW */}
+      {/* 8. WHY DAGAL & PROPOSED WORKFLOW */}
       <section className="py-20 sm:py-28 bg-ivory-warm border-b border-charcoal/10">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
             <div className="lg:col-span-6 space-y-10">
               <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] font-normal leading-[1.1] tracking-[-0.02em] text-charcoal">
                 {t({
-                  de: "Warum Bauherren in Bremen Klevis Shehu wählen",
-                  en: "Why Clients in Bremen Choose Klevis Shehu",
+                  de: "Warum Eigentümer in Bremen Dagal vertrauen",
+                  en: "Why Property Owners in Bremen Trust Dagal",
                 })}
               </h2>
               <div className="divide-y divide-charcoal/14 border-t border-charcoal/14">
@@ -444,14 +448,14 @@ export function HomeClient() {
             <div className="lg:col-span-6 bg-white p-8 sm:p-10 lg:p-12 border border-charcoal/10">
               <h2 className="font-serif text-[clamp(1.85rem,3vw,2.65rem)] font-normal leading-[1.12] tracking-[-0.02em] text-charcoal">
                 {t({
-                  de: "Ihr Weg zum fertigen Fliesenprojekt",
-                  en: "From Enquiry to Completed Stonework",
+                  de: "Ablauf Ihres Dachprojekts",
+                  en: "How Your Roofing Project Unfolds",
                 })}
               </h2>
               <p className="mt-3 text-xs leading-relaxed text-charcoal/65 border-l-2 border-oak pl-3.5">
                 {t({
-                  de: "Beispielhafter Ablauf zur Orientierung — Details und Termine stimmen wir stets persönlich mit Ihnen ab.",
-                  en: "Illustrative workflow for orientation — exact steps and timelines are always agreed personally with you.",
+                  de: "Beispielhafter Ablauf zur Orientierung — bei akuten Sturmschäden stimmen wir sofortige Sofortmaßnahmen telefonisch ab.",
+                  en: "Illustrative workflow for orientation — for urgent storm damage we coordinate immediate protection directly by phone.",
                 })}
               </p>
 
@@ -461,7 +465,7 @@ export function HomeClient() {
                     key={item.step}
                     className="grid grid-cols-[2.5rem_1fr] gap-4 pb-6 border-b border-charcoal/10 last:border-b-0 last:pb-0"
                   >
-                    <span className="font-serif text-2xl tabular-nums text-oak-dark">
+                    <span className="font-serif text-2xl tabular-nums text-oak">
                       {item.step}
                     </span>
                     <div>
@@ -480,7 +484,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      {/* 9. FAQS */}
       <section className="py-20 sm:py-24 bg-ivory">
         <div className="mx-auto max-w-[960px] px-5 sm:px-8">
           <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] font-normal text-charcoal mb-8">
@@ -502,7 +506,7 @@ export function HomeClient() {
                     </span>
                     <ChevronDown
                       className={cn(
-                        "h-5 w-5 text-oak-dark shrink-0 transition-transform duration-200",
+                        "h-5 w-5 text-oak shrink-0 transition-transform duration-200",
                         isOpen && "rotate-180"
                       )}
                       aria-hidden="true"
@@ -520,21 +524,21 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 9. ARCHITECTURAL CONVERSION CTA */}
+      {/* 10. FINAL CONVERSION CTA */}
       <section className="surface-architectural py-20 sm:py-28 text-ivory">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8 space-y-5">
               <h2 className="font-serif text-[clamp(2.2rem,4.2vw,3.85rem)] font-normal leading-[1.06] tracking-[-0.02em] text-ivory">
                 {t({
-                  de: "Planen Sie ein Fliesen- oder Badprojekt in Bremen?",
-                  en: "Planning a tile or bathroom project in Bremen?",
+                  de: "Dachreparatur, Sanierung oder Neueindeckung in Bremen?",
+                  en: "Roof repair, renovation, or re-roofing in Bremen?",
                 })}
               </h2>
               <p className="text-base sm:text-lg text-ivory/75 max-w-[58ch] leading-relaxed">
                 {t({
-                  de: "Schildern Sie uns Ihr Vorhaben online oder rufen Sie Klevis Shehu direkt für eine persönliche Beratung an.",
-                  en: "Share your project details online or call Klevis Shehu directly for personal advice.",
+                  de: "Fordern Sie Ihr unverbindliches Angebot an oder rufen Sie Dagal Dachdeckerei direkt für eine persönliche Einschätzung an.",
+                  en: "Request a no-obligation quotation online or call Dagal Dachdeckerei directly for an honest on-site assessment.",
                 })}
               </p>
             </div>

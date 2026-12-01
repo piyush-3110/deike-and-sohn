@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ContactClient } from "@/components/contact/ContactClient";
 
 export const metadata: Metadata = {
-  title: "Kontakt | Klevis Shehu Fliesenfachbetrieb Bremen",
+  title: "Kontakt | Dagal Dachdeckerei Bremen",
   description:
-    "Kontakt zu Klevis Shehu Fliesenfachbetrieb: Swinemünder Str. 6a, 28717 Bremen-Burglesum · Telefon +49 176 64850008.",
+    "Kontakt zu Dagal Dachdeckerei in Bremen: Woltmershauser Str. 560, 28197 Bremen · Telefon +49 172 5140162.",
   alternates: { canonical: "/kontakt" },
 };
 

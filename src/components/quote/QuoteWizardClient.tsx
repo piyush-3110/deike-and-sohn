@@ -272,16 +272,16 @@ export function QuoteWizardClient() {
             </p>
             <p>
               {t({
-                de: "Ihre Projektangaben wurden serverseitig erfolgreich validiert. Da die E-Mail-Anbindung (SMTP) vor der Veröffentlichung noch mit den Zugangsdaten des Inhabers verbunden wird, wurde noch keine E-Mail versendet. Rufen Sie Klevis Shehu gerne direkt an:",
-                en: "Your project inputs passed server-side validation. Because SMTP email delivery is not yet connected with owner credentials before launch, no automated email has been sent yet. Please call Klevis Shehu directly:",
+                de: "Ihre Projektangaben wurden serverseitig erfolgreich validiert. Da die E-Mail-Anbindung (SMTP) vor der Veröffentlichung noch mit den Zugangsdaten des Inhabers verbunden wird, wurde noch keine E-Mail versendet. Rufen Sie Dagal Dachdeckerei gerne direkt an:",
+                en: "Your project inputs passed server-side validation. Because SMTP email delivery is not yet connected with owner credentials before launch, no automated email has been sent yet. Please call Dagal Dachdeckerei directly:",
               })}
             </p>
           </div>
         ) : (
           <p className="text-base text-charcoal/80 leading-relaxed">
             {t({
-              de: "Wir melden uns zeitnah persönlich bei Ihnen, um Ihr Fliesenprojekt zu besprechen.",
-              en: "We will contact you personally shortly to discuss your tiling project.",
+              de: "Wir melden uns zeitnah persönlich bei Ihnen, um Ihr Dachprojekt zu besprechen.",
+              en: "We will contact you personally shortly to discuss your roofing project.",
             })}
           </p>
         )}
@@ -347,8 +347,8 @@ export function QuoteWizardClient() {
             <fieldset className="space-y-5">
               <legend className="font-serif text-2xl sm:text-3xl text-charcoal">
                 {t({
-                  de: "Welche Fliesen- oder Natursteinarbeiten planen Sie?",
-                  en: "Which tile or natural stone services do you need?",
+                  de: "Welche Dach- oder Handwerksarbeiten planen Sie?",
+                  en: "Which roofing or building services do you require?",
                 })}
               </legend>
               <p className="text-sm text-charcoal/70">
@@ -456,7 +456,7 @@ export function QuoteWizardClient() {
                   setPostalCode(e.target.value);
                   setStepError("");
                 }}
-                placeholder={t({ de: "z. B. 28717 Bremen", en: "e.g. 28717 Bremen" })}
+                placeholder={t({ de: "z. B. 28197 Bremen", en: "e.g. 28197 Bremen" })}
                 className="w-full max-w-md border border-charcoal/25 bg-ivory/30 px-4 py-3.5 text-base text-charcoal placeholder:text-charcoal/45 focus:border-charcoal focus:outline-none"
               />
             </div>
@@ -536,8 +536,8 @@ export function QuoteWizardClient() {
               </label>
               <p className="text-sm text-charcoal/70">
                 {t({
-                  de: "Optional: Fliesenformat, Natursteinwunsch, bodengleiche Dusche, Altfliesen-Entfernung oder Fußbodenheizung.",
-                  en: "Optional: Tile format, natural stone preference, walk-in shower, old tile removal, or underfloor heating.",
+                  de: "Optional: Steil- oder Flachdach, Sturmschaden, Dämmung, Dachfenster, Trockenbau oder gewünschte Materialien.",
+                  en: "Optional: Pitched or flat roof, storm damage, insulation, skylights, drywall, or preferred materials.",
                 })}
               </p>
               <textarea

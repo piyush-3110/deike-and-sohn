@@ -21,8 +21,8 @@ export function ServicesOverviewClient() {
               <BlurFade>
                 <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-normal leading-[1.05] tracking-[-0.025em] text-charcoal">
                   {t({
-                    de: "Fliesen, Naturstein, Bad & Estrich aus einer Hand",
-                    en: "Tile, Natural Stone, Bathrooms & Screed from One Hand",
+                    de: "Dachdeckerei, Reparatur, Dämmung & Trockenbau",
+                    en: "Roofing, Repairs, Insulation & Drywall from One Hand",
                   })}
                 </h1>
               </BlurFade>
@@ -31,8 +31,8 @@ export function ServicesOverviewClient() {
               <BlurFade delay={0.1}>
                 <p className="text-base leading-[1.75] text-charcoal/80">
                   {t({
-                    de: "Bei Klevis Shehu Fliesenfachbetrieb erhalten Sie präzise Handwerksarbeit für Wand, Boden, Bad und Untergrund in Bremen-Burglesum, Bremen-Nord und Umgebung.",
-                    en: "At Klevis Shehu Fliesenfachbetrieb you receive precision craftsmanship for walls, floors, bathrooms, and substrates across Bremen-Burglesum, North Bremen, and surrounding areas.",
+                    de: "Dagal Dachdeckerei steht seit 1993 für verlässliches Handwerk in Bremen — vom Steil- und Flachdach über schnelle Schadensbehebung bis zu Trockenbau und Außenanlagen.",
+                    en: "Dagal Dachdeckerei has stood for dependable craftsmanship in Bremen since 1993 — from pitched and flat roofs to prompt repairs, drywall, and exterior paving.",
                   })}
                 </p>
               </BlurFade>
@@ -68,7 +68,7 @@ export function ServicesOverviewClient() {
                   <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-charcoal">
                     <Link
                       href={`/leistungen/${service.slug}`}
-                      className="hover:text-oak-dark transition-colors"
+                      className="hover:text-oak transition-colors"
                     >
                       {t(service.name)}
                     </Link>
@@ -87,14 +87,14 @@ export function ServicesOverviewClient() {
                   <div className="pt-4 flex flex-wrap items-center gap-4">
                     <Link
                       href={`/leistungen/${service.slug}`}
-                      className="inline-flex items-center gap-2 bg-charcoal px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-ivory hover:bg-oak-dark transition-colors"
+                      className="inline-flex items-center gap-2 bg-charcoal px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-ivory hover:bg-oak transition-colors"
                     >
                       <span>{t({ de: "Details & FAQ", en: "Details & FAQ" })}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <Link
                       href={`/angebot?service=${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal border-b border-charcoal/40 pb-0.5 hover:border-oak-dark hover:text-oak-dark transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal border-b border-charcoal/40 pb-0.5 hover:border-oak hover:text-oak transition-colors"
                     >
                       <span>{t({ de: "Angebot anfragen", en: "Request quote" })}</span>
                     </Link>
@@ -111,14 +111,14 @@ export function ServicesOverviewClient() {
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal">
               {t({
-                de: "Beratung zu Fliesenformat, Abdichtung oder Untergrund gewünscht?",
-                en: "Need advice on tile format, waterproofing, or subfloor prep?",
+                de: "Fragen zu Dachzustand, Dämmung oder Reparatur?",
+                en: "Questions about roof condition, insulation, or repair?",
               })}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-ivory/75">
               {t({
-                de: "Klevis Shehu berät Sie persönlich und ehrlich vor Ort in Bremen.",
-                en: "Klevis Shehu advises you personally and honestly on site in Bremen.",
+                de: "Dagal Dachdeckerei berät Sie ehrlich und direkt vor Ort in Bremen.",
+                en: "Dagal Dachdeckerei advises you honestly and directly on site in Bremen.",
               })}
             </p>
           </div>

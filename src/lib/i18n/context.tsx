@@ -12,7 +12,7 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "klevis-shehu-locale";
+const STORAGE_KEY = "dagal-dachdeckerei-locale";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   // Default strictly to German ("de") on initial render

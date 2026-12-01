@@ -92,39 +92,32 @@ export function ContactClient() {
           </h1>
           <p className="mt-4 text-base sm:text-lg leading-[1.75] text-charcoal/80">
             {t({
-              de: "Sprechen Sie direkt mit Klevis Shehu über Ihr Fliesen-, Bad- oder Natursteinprojekt in Bremen-Burglesum und Umgebung.",
-              en: "Speak directly with Klevis Shehu about your tiling, bathroom, or natural stone project in Bremen-Burglesum and surrounding areas.",
+              de: "Direkte Erreichbarkeit für Dachreparaturen, Sanierungen, Flachdach, Dämmung und Trockenbau in Bremen und Umgebung.",
+              en: "Direct contact for roof repairs, renewals, flat roofs, insulation, and drywall in Bremen and surrounding areas.",
             })}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-6">
               <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
-                <Phone className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
-                <div className="space-y-1.5">
+                <Phone className="h-5 w-5 text-oak shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1">
                   <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
-                    {t({ de: "Telefon (Mobil / Direkt)", en: "Telephone (Mobile / Direct)" })}
+                    {t({ de: "Telefon (Direkt / Notfall & Beratung)", en: "Telephone (Direct & Repairs)" })}
                   </p>
                   <a
                     href={BUSINESS.phoneHref}
-                    className="block font-serif text-2xl sm:text-3xl tabular-nums text-charcoal hover:text-oak-dark transition-colors"
+                    className="block font-serif text-2xl sm:text-3xl tabular-nums text-charcoal hover:text-oak transition-colors"
                   >
                     {BUSINESS.phoneDisplay}
                   </a>
-                  <p className="text-xs text-charcoal/65 tabular-nums">
-                    {t({ de: "Festnetz (Verzeichnis):", en: "Landline (directory):" })}{" "}
-                    <a href={BUSINESS.landlineHref} className="underline hover:text-charcoal">
-                      {BUSINESS.landlineDisplay}
-                    </a>
-                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
-                <MapPin className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
+                <MapPin className="h-5 w-5 text-oak shrink-0 mt-1" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
                     {t({ de: "Standort", en: "Location" })}
@@ -138,7 +131,7 @@ export function ContactClient() {
                     href={BUSINESS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-oak-dark hover:text-charcoal transition-colors"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-oak hover:text-charcoal transition-colors"
                   >
                     <span>{t({ de: "Route in Google Maps öffnen", en: "Open Directions in Google Maps" })}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -147,7 +140,7 @@ export function ContactClient() {
               </div>
 
               <div className="flex items-start gap-4 border-b border-charcoal/12 pb-6">
-                <Clock className="h-5 w-5 text-oak-dark shrink-0 mt-1" aria-hidden="true" />
+                <Clock className="h-5 w-5 text-oak shrink-0 mt-1" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs uppercase tracking-[0.14em] text-charcoal/60">
                     {t({ de: "Erreichbarkeit", en: "Opening Hours" })}
@@ -175,7 +168,7 @@ export function ContactClient() {
                   href={BUSINESS.googleProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-charcoal hover:text-oak-dark underline"
+                  className="text-charcoal hover:text-oak underline"
                 >
                   {t({ de: "Google-Profil", en: "Google Profile" })}
                 </a>
@@ -183,7 +176,7 @@ export function ContactClient() {
                   href={BUSINESS.googleWriteReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-oak-dark hover:text-charcoal underline"
+                  className="text-oak hover:text-charcoal underline"
                 >
                   {t({ de: "Bewerten Sie uns auf Google", en: "Leave us a Google review" })}
                 </a>
@@ -193,14 +186,14 @@ export function ContactClient() {
             <div className="bg-charcoal text-ivory p-7 space-y-4">
               <h2 className="font-serif text-2xl font-normal">
                 {t({
-                  de: "Detailliertes Angebot anfordern?",
-                  en: "Need a detailed quotation?",
+                  de: "Dachprojekt oder Reparatur anfragen?",
+                  en: "Request a roofing quote or repair?",
                 })}
               </h2>
               <p className="text-sm text-ivory/75 leading-relaxed">
                 {t({
-                  de: "Nutzen Sie unser 8-Schritte-Angebotsformular mit Flächenangabe und optionalem Foto-Upload.",
-                  en: "Use our structured 8-step quotation form with area estimate and optional photo upload.",
+                  de: "Nutzen Sie unser strukturiertes 8-Schritte-Angebotsformular inklusive optionalem Foto-Upload.",
+                  en: "Use our structured 8-step quotation form including optional photo upload.",
                 })}
               </p>
               <Link
@@ -213,7 +206,6 @@ export function ContactClient() {
             </div>
           </div>
 
-          {/* Form Column */}
           <div className="lg:col-span-7 bg-white border border-charcoal/12 p-6 sm:p-10">
             {result ? (
               <div className="space-y-5 py-4">
@@ -231,14 +223,14 @@ export function ContactClient() {
                 {!result.deliveryConfigured && (
                   <p className="text-sm leading-relaxed text-charcoal/80 border-l-2 border-oak bg-ivory p-4">
                     {t({
-                      de: "Hinweis: Der automatische E-Mail-Versand (SMTP) sowie die offizielle Geschäfts-E-Mail-Adresse werden vor dem Livegang mit Klevis Shehu eingerichtet. Bis dahin erreichen Sie den Betrieb direkt telefonisch unter +49 176 64850008.",
-                      en: "Note: Automated SMTP email delivery and the official business email address will be configured with Klevis Shehu prior to launch. In the meantime, please call +49 176 64850008 directly.",
+                      de: "Hinweis: Der automatische E-Mail-Versand (SMTP) sowie die offizielle Geschäfts-E-Mail-Adresse werden vor dem Livegang mit Dagal Dachdeckerei eingerichtet. Bis dahin erreichen Sie uns direkt telefonisch unter +49 172 5140162.",
+                      en: "Note: Automated SMTP email delivery and the official business email address will be configured with Dagal Dachdeckerei before launch. In the meantime, please call +49 172 5140162 directly.",
                     })}
                   </p>
                 )}
                 <a
                   href={BUSINESS.phoneHref}
-                  className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tabular-nums text-ivory hover:bg-oak-dark"
+                  className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 text-sm font-medium tabular-nums text-ivory hover:bg-oak"
                 >
                   <Phone className="h-4 w-4" />
                   <span>{BUSINESS.phoneDisplay}</span>
@@ -328,7 +320,7 @@ export function ContactClient() {
                       de: "Ich stimme der Verarbeitung meiner Angaben gemäß der ",
                       en: "I agree to the processing of my details in accordance with the ",
                     })}
-                    <Link href="/datenschutz" className="underline text-charcoal hover:text-oak-dark">
+                    <Link href="/datenschutz" className="underline text-charcoal hover:text-oak">
                       {t({ de: "Datenschutzerklärung", en: "Privacy Policy" })}
                     </Link>
                     {t({ de: " zu.", en: "." })}
@@ -344,7 +336,7 @@ export function ContactClient() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 bg-charcoal px-7 py-3.5 text-sm font-medium text-ivory hover:bg-oak-dark transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 bg-charcoal px-7 py-3.5 text-sm font-medium text-ivory hover:bg-oak transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{t({ de: "Nachricht absenden", en: "Send Message" })}</span>

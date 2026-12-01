@@ -3,8 +3,8 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Datenschutzerklärung | Klevis Shehu Fliesenfachbetrieb Bremen",
-  description: "Hinweise zum Datenschutz gemäß DSGVO für Klevis Shehu Fliesenfachbetrieb in Bremen.",
+  title: "Datenschutzerklärung | Dagal Dachdeckerei Bremen",
+  description: "Hinweise zum Datenschutz gemäß DSGVO für Dagal Dachdeckerei in Bremen.",
   alternates: { canonical: "/datenschutz" },
 };
 
